@@ -2,10 +2,15 @@
 
 The experiment line. Lab is **not** about testing or benchmarking: it is about
 making experiments and navigating the unknown.
+
+**The image (story v3):** the void itself runs experiments. In quantum physics
+even a perfect vacuum is never still — pairs of particles appear out of
+nothing, live for an instant, and annihilate. The story artwork is a chamber
+photograph of that: pair-creation curls flickering around the void, and one
+event firing straight out of the sigil's dot, leaving tracks. Lab is the line
+that keeps the traces.
 Story: `social/supervuoto-lab-story.html` → `.png` (1080x1920), same template
-as the background radiation story (v2): "a new line" + "first mix soon", cyan
-accent, the sigil's orbit precessing into a rosette while one probe breaks out
-of it and spirals into the dark.
+as the background radiation story v2 ("a new line" / "first mix soon").
 
 > Note: the lab card in `social/supervuoto-lines.html` still says "il banco di
 > prova del vuoto" (testbench). That wording is wrong for this line — update it
@@ -14,22 +19,22 @@ of it and spirals into the dark.
 ## Line card — EN
 
 **supervuoto · lab**
-*making experiments in the unknown*
+*even the void experiments*
 
-No map, no result to deliver. The line of curiosity: field recordings,
-synthesis, mistakes kept on purpose, shapes that don't have a name yet. We make
-an experiment and follow it where it goes, and we let it play until it says
-something.
+Physics says a perfect vacuum is never still: particles appear out of nothing,
+live for an instant, and vanish. A few leave a trace. Lab works the same way —
+field recordings, synthesis, tape, mistakes kept on purpose, shapes that don't
+have a name yet. Something appears; we follow it; we keep the trace.
 
 ## Line card — IT
 
 **supervuoto · lab**
-*fare esperimenti nell'ignoto*
+*anche il vuoto sperimenta*
 
-Nessuna mappa, nessun risultato da consegnare. La linea della curiosità: field
-recording, sintesi, errori tenuti apposta, forme che non hanno ancora un nome.
-Si fa un esperimento e lo si segue dove porta, lasciandolo suonare finché non
-dice qualcosa.
+La fisica dice che il vuoto perfetto non sta mai fermo: particelle appaiono dal
+nulla, vivono un istante, svaniscono. Alcune lasciano una traccia. Lab funziona
+così — field recording, sintesi, nastro, errori tenuti apposta, forme che non
+hanno ancora un nome. Qualcosa appare; lo seguiamo; teniamo la traccia.
 
 idee: `sperimentazione` `ignoto` `field recording` `modular / tape` `work-in-progress` `processi esposti`
 
@@ -37,13 +42,14 @@ idee: `sperimentazione` `ignoto` `field recording` `modular / tape` `work-in-pro
 
 ```
 SUPERVUOTO — LAB
-a new line opens: experiments in the unknown
+a new line opens
 
-No map, no result to deliver.
+Even a perfect vacuum is never still. Particles appear out of nothing, live
+for an instant, and vanish. A few leave a trace.
 
-Lab is the line of curiosity: field recordings, synthesis, mistakes kept on
-purpose, shapes that don't have a name yet. We make an experiment and follow it
-where it goes, until it says something.
+Lab is Supervuoto working the same way: field recordings, synthesis, tape,
+mistakes kept on purpose, shapes that don't have a name yet. Something
+appears, we follow it, we keep the trace.
 
 First mix soon.
 
@@ -57,10 +63,11 @@ supervuoto.org
 ```
 New line: lab ◎
 
-This is where we make experiments and walk into the unknown. Field recordings,
-synths, tape, and the mistakes we decide to keep.
+Physics says even empty space is never still — things appear out of nothing,
+live for an instant, and vanish. Some leave a trace.
 
-No map, no finished product needed. We follow it and see what it says.
+That's lab: field recordings, synths, tape, and the mistakes we decide to
+keep. Something appears, we follow it, we keep the trace.
 
 First mix soon.
 
@@ -71,6 +78,6 @@ supervuoto.org
 
 ## Short lines (bio / slide hook / episode subtitle)
 
-- EN: *no map, just the experiment*
-- EN: *navigating the unknown, on purpose*
-- IT: *nessuna mappa, solo l'esperimento*
+- EN: *even the void experiments*
+- IT: *anche il vuoto sperimenta*
+- EN: *appears from nothing, leaves a trace*

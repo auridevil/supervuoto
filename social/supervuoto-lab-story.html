@@ -22,8 +22,10 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: #000; }
 
-  /* IG story 9:16 — same register as the background radiation story,
-     lab accent (cyan), uncharted space instead of a radiation field */
+  /* IG story 9:16 — same register as the background radiation story v2.
+     lab: the void itself runs experiments. the artwork is a chamber
+     photograph of the vacuum — particle tracks appearing out of nothing,
+     spiralling, vanishing. the sigil is the only steady thing in it. */
   .story {
     position: relative;
     width: 1080px;
@@ -33,7 +35,7 @@
     font-family: var(--font-body);
     overflow: hidden;
     background:
-      radial-gradient(60% 40% at 50% 46%, rgba(103, 232, 249, 0.08), transparent 70%),
+      radial-gradient(60% 40% at 50% 46%, rgba(103, 232, 249, 0.09), transparent 70%),
       linear-gradient(180deg, #07030f 0%, var(--void-black) 55%, #0a0514 100%);
     display: flex;
     flex-direction: column;
@@ -106,7 +108,7 @@
   }
   .hook {
     margin: 64px auto 0;
-    max-width: 700px;
+    max-width: 720px;
     font-size: 31px;
     font-weight: 300;
     line-height: 1.5;
@@ -155,8 +157,8 @@
 
   <div class="bottom">
     <h1 class="title">supervuoto<br /><span class="accent">lab</span></h1>
-    <p class="essence">experiments in the unknown</p>
-    <p class="hook">No map. We make an experiment, follow it, and see where it ends up.</p>
+    <p class="essence">even the void experiments</p>
+    <p class="hook">In perfect emptiness, particles appear out of nothing, live for an instant, and vanish. A few leave a trace.</p>
     <div class="rule"></div>
     <div class="meta"><span class="soon">first mix soon</span> &nbsp;·&nbsp; supervuoto.org</div>
   </div>
@@ -169,7 +171,7 @@
   const NS = 'http://www.w3.org/2000/svg';
 
   // deterministic, so every render is the same image
-  let seed = 20261119;
+  let seed = 20261120;
   function rnd() {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -181,60 +183,94 @@
     return n;
   }
 
+  // centre of the sigil (measured from the layout)
   const box = document.querySelector('.sigil').getBoundingClientRect();
   const story = document.querySelector('.story').getBoundingClientRect();
   const CX = box.left - story.left + box.width / 2;
   const CY = box.top - story.top + box.height / 2;
 
-  // the orbit of the sigil, precessing: the same ellipse repeated and turned a
-  // little each time, never closing — an experiment that doesn't repeat
-  const N = 15;
-  for (let i = 1; i <= N; i++) {
-    const t = i / N;
-    const rot = -30 + i * 11.5;
-    const rx = 170 + i * 15, ry = rx * (0.386 + t * 0.2);
-    el('ellipse', { cx: CX, cy: CY, rx: rx.toFixed(1), ry: ry.toFixed(1),
-      transform: 'rotate(' + rot + ' ' + CX + ' ' + CY + ')',
-      fill: 'none', stroke: i % 4 === 0 ? '#a78bfa' : '#67e8f9',
-      'stroke-width': (1.7 - t * 1.0).toFixed(2),
-      'stroke-dasharray': i < 4 ? 'none' : (2 + rnd() * 8).toFixed(1) + ' ' + (3 + t * 18 + rnd() * 6).toFixed(1),
-      'stroke-dashoffset': (rnd() * 40).toFixed(1),
-      opacity: (0.62 * Math.pow(1 - t, 1.15) + 0.05).toFixed(3) });
+  // keep the words readable: tracks fade hard inside these bands
+  function zoneFade(y) {
+    if (y < 330) return Math.max(0, (y - 120) / 210);                  // header
+    if (y > 1140 && y < 1800) return Math.max(0, 1 - (y - 1140) / 90); // title/hook
+    if (y >= 1800) return 0.35;                                        // below the meta
+    return 1;
   }
 
-  // the probe: leaves the orbit at the sigil's dot, spirals out, goes where
-  // nothing is drawn — solid where it has been, dotted where it is going
-  const a0 = Math.atan2((32 - 50) * 3.3, (83 - 50) * 3.3), r0 = Math.hypot(33 * 3.3, 18 * 3.3);
-  const pts = [];
-  for (let k = 0; k < 300; k++) {
-    const t = k / 299;
-    const ang = a0 + t * (Math.PI * 2 + 0.32);          // one full turn, then out
-    const rad = r0 + Math.pow(t, 1.25) * 700;
-    const wob = Math.sin(k * 0.17) * 6 * t;
-    pts.push([CX + Math.cos(ang) * rad + wob, CY + Math.sin(ang) * rad * 0.62 + wob]);
+  // a chamber track: a stroke with curvature, losing energy — it bends
+  // tighter and fades as it goes, then simply isn't there any more.
+  function track(x0, y0, heading, curv, decay, len, colour, w, op) {
+    let x = x0, y = y0, h = heading;
+    const steps = Math.floor(len / 6);
+    const pts = [];
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps;
+      pts.push([x, y]);
+      x += Math.cos(h) * 6;
+      y += Math.sin(h) * 6;
+      h += curv * (1 + t * decay);              // tightening = energy loss
+    }
+    for (let k = 0; k + 1 < pts.length; k++) {
+      const t = k / (pts.length - 1);
+      const o = op * Math.pow(1 - t, 0.9) * zoneFade(pts[k][1]);
+      if (o < 0.015) continue;
+      el('line', { x1: pts[k][0].toFixed(1), y1: pts[k][1].toFixed(1),
+        x2: pts[k + 1][0].toFixed(1), y2: pts[k + 1][1].toFixed(1),
+        stroke: colour, 'stroke-width': w, 'stroke-linecap': 'round', opacity: o.toFixed(3) });
+    }
   }
-  const split = 150;
-  const dPath = (arr) => arr.map((q, k) => (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('');
-  el('path', { d: dPath(pts.slice(0, split + 1)), fill: 'none', stroke: '#67e8f9',
-    'stroke-width': 2, opacity: 0.6, 'stroke-linecap': 'round' });
-  el('path', { d: dPath(pts.slice(split)), fill: 'none', stroke: '#67e8f9',
-    'stroke-width': 2, 'stroke-dasharray': '2 11', 'stroke-linecap': 'round', opacity: 0.42 });
-  const last = pts[pts.length - 1], mid = pts[split];
-  el('circle', { cx: mid[0].toFixed(1), cy: mid[1].toFixed(1), r: 5, fill: '#67e8f9', opacity: 0.85 });
-  el('circle', { cx: last[0].toFixed(1), cy: last[1].toFixed(1), r: 13, fill: 'none',
-    stroke: '#ece9f7', 'stroke-width': 1.4, 'stroke-dasharray': '2 5', opacity: 0.4 });
 
-  // the unknown: unplaced points, denser where the probe is heading
-  for (let i = 0; i < 2200; i++) {
-    const a = rnd() * Math.PI * 2;
-    const d = 200 + Math.pow(rnd(), 0.8) * 1150;
-    const x = CX + Math.cos(a) * d, y = CY + Math.sin(a) * d * 0.9;
-    if (x < 0 || x > 1080 || y < 0 || y > 1920) continue;
-    if (y > 1150 && y < 1780) continue;           // keep the text clear
-    const big = rnd() < 0.05;
-    el('rect', { x: x.toFixed(1), y: y.toFixed(1), width: big ? 2.6 : 1.3, height: big ? 2.6 : 1.3,
-      fill: rnd() < 0.6 ? '#67e8f9' : (rnd() < 0.7 ? '#a78bfa' : '#ece9f7'),
-      opacity: (0.08 + rnd() * 0.3 * Math.max(0.2, 1 - d / 1200)).toFixed(3) });
+  // a pair creation: two tracks born at the same point, curling opposite
+  // ways — something out of nothing, and its mirror.
+  function pair(x0, y0, heading, spread, size, colour, op) {
+    el('circle', { cx: x0, cy: y0, r: 3.2, fill: colour,
+      opacity: Math.min(1, op * 1.2 * zoneFade(y0)).toFixed(3) });
+    const c = 2.4 / size * 10;
+    track(x0, y0, heading - spread / 2, +c, 2.2, size, colour, 1.7, op);
+    track(x0, y0, heading + spread / 2, -c, 2.2, size, colour, 1.7, op);
+  }
+
+  // ---- the event: the experiment happens AT the sigil ----
+  // the sigil's cyan dot is the vertex; tracks spray out of it.
+  const VX = CX + (83 - 50) * 3.3, VY = CY + (32 - 50) * 3.3;
+  track(VX, VY, -0.42, 0.0022, 1.4, 760, '#67e8f9', 2.2, 0.62);   // long arc, up-right
+  track(VX, VY, -1.25, -0.016, 2.6, 520, '#67e8f9', 1.9, 0.50);   // curls over the top
+  track(VX, VY, 0.30, 0.030, 3.0, 420, '#a78bfa', 1.7, 0.45);     // tight spiral, right
+  track(VX, VY, 2.50, -0.0045, 1.6, 640, '#ece9f7', 1.5, 0.30);   // faint, down-left
+  el('circle', { cx: VX, cy: VY, r: 7, fill: 'none', stroke: '#67e8f9',
+    'stroke-width': 1.4, opacity: 0.55 });
+
+  // ---- vacuum fluctuations: pairs appearing around the void ----
+  pair(250, 520, 2.4, 1.15, 300, '#67e8f9', 0.42);
+  pair(835, 470, -2.1, 1.00, 340, '#67e8f9', 0.38);
+  pair(205, 1020, -0.5, 1.25, 260, '#a78bfa', 0.36);
+  pair(880, 1000, 2.9, 1.10, 300, '#67e8f9', 0.40);
+  pair(545, 235, 0.35, 1.30, 210, '#a78bfa', 0.26);
+  pair(150, 760, 1.1, 1.05, 190, '#ece9f7', 0.22);
+  pair(930, 740, -1.9, 1.20, 180, '#ece9f7', 0.22);
+  pair(300, 1850, -0.7, 1.15, 240, '#67e8f9', 0.30);
+  pair(790, 1870, 2.3, 1.05, 220, '#a78bfa', 0.26);
+
+  // lone spirals: particles that lived a little longer
+  track(120, 420, 0.9, 0.018, 2.4, 460, '#67e8f9', 1.5, 0.34);
+  track(960, 610, 2.3, -0.020, 2.2, 430, '#67e8f9', 1.5, 0.32);
+  track(690, 1120, -2.8, 0.026, 2.8, 330, '#a78bfa', 1.4, 0.30);
+  track(390, 180, -0.2, -0.014, 2.0, 380, '#67e8f9', 1.3, 0.24);
+
+  // through-tracks: two long, almost straight strangers crossing the frame
+  track(-40, 980, -0.32, 0.0006, 0.8, 1300, '#ece9f7', 1.1, 0.16);
+  track(1120, 300, 2.75, -0.0008, 0.8, 1250, '#ece9f7', 1.1, 0.14);
+
+  // the vacuum itself: the faintest static of appearances
+  for (let i = 0; i < 1500; i++) {
+    const x = rnd() * 1080, y = rnd() * 1920;
+    const zf = zoneFade(y);
+    if (zf <= 0) continue;
+    const d = Math.hypot(x - CX, (y - CY) * 0.85);
+    const s = rnd() < 0.06 ? 2.4 : 1.3;
+    el('rect', { x: x.toFixed(1), y: y.toFixed(1), width: s, height: s,
+      fill: rnd() < 0.62 ? '#67e8f9' : (rnd() < 0.72 ? '#a78bfa' : '#ece9f7'),
+      opacity: (zf * (0.07 + rnd() * 0.28 * Math.max(0.18, 1 - d / 1150))).toFixed(3) });
   }
 })();
 </script>
