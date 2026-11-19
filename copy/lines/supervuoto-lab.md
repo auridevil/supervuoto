@@ -3,8 +3,9 @@
 The experiment line. Lab is **not** about testing or benchmarking: it is about
 making experiments and navigating the unknown.
 Story: `social/supervuoto-lab-story.html` → `.png` (1080x1920), same template
-as the background radiation story, cyan accent, uncharted space (unfinished
-map, trajectories with open ends).
+as the background radiation story (v2): "a new line" + "first mix soon", cyan
+accent, the sigil's orbit precessing into a rosette while one probe breaks out
+of it and spirals into the dark.
 
 > Note: the lab card in `social/supervuoto-lines.html` still says "il banco di
 > prova del vuoto" (testbench). That wording is wrong for this line — update it
@@ -36,7 +37,7 @@ idee: `sperimentazione` `ignoto` `field recording` `modular / tape` `work-in-pro
 
 ```
 SUPERVUOTO — LAB
-making experiments in the unknown
+a new line opens: experiments in the unknown
 
 No map, no result to deliver.
 
@@ -44,7 +45,7 @@ Lab is the line of curiosity: field recordings, synthesis, mistakes kept on
 purpose, shapes that don't have a name yet. We make an experiment and follow it
 where it goes, until it says something.
 
-Work in progress.
+First mix soon.
 
 supervuoto.org
 
@@ -61,7 +62,7 @@ synths, tape, and the mistakes we decide to keep.
 
 No map, no finished product needed. We follow it and see what it says.
 
-Work in progress.
+First mix soon.
 
 supervuoto.org
 
