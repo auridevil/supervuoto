@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reels Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root {
+    --ink: #15151a; --dim: #5b5b66; --line: #dcdce3; --paper: #ffffff;
+    --soft: #f4f4f7; --accent: #5b3df5; --accent-soft: #eeebff;
+    --warn: #b4460f; --warn-soft: #fff1e6; --ok: #12704a; --ok-soft: #e7f6ee;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 10.4pt/1.45 'Space Grotesk', -apple-system, 'Helvetica Neue', sans-serif; }
+  h1, h2, h3 { margin: 0; line-height: 1.15; }
+  h2 { font-size: 19pt; margin-bottom: 2mm; }
+  h2 .n { font-family: 'Major Mono Display', monospace; color: var(--accent); font-size: 13pt; margin-right: 3mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2mm; }
+  .lede { color: var(--dim); margin-bottom: 4mm; }
+  section { break-before: page; }
+  ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  b, strong { font-weight: 700; }
+  code, pre { font-family: 'JetBrains Mono', Menlo, monospace; }
+  code { background: var(--soft); padding: 0 1.2mm; border-radius: 1mm; font-size: 8.8pt; }
+  pre { background: #17171d; color: #eeeef4; padding: 3mm 3.5mm; border-radius: 2mm; font-size: 7.9pt;
+    line-height: 1.5; white-space: pre-wrap; word-break: break-word; margin: 1.5mm 0 3mm; break-inside: avoid; }
+  pre .c { color: #9a9aad; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 9.6pt; }
+  tr { break-inside: avoid; }
+  h3 { break-after: avoid; }
+  .newpage { break-before: page; }
+  th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: var(--dim);
+    border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; }
+  td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+  .box { border-radius: 2mm; padding: 3mm 3.5mm; margin: 2mm 0 3mm; break-inside: avoid; }
+  .box.tip { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+  .box.warn { background: var(--warn-soft); border-left: 3px solid var(--warn); }
+  .box.ok { background: var(--ok-soft); border-left: 3px solid var(--ok); }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .card { border: 1px solid var(--line); border-radius: 2mm; padding: 3mm; break-inside: avoid; }
+  .card h4 { margin: 0 0 1.5mm; font-size: 10.5pt; }
+  .card p, .card li { font-size: 9.4pt; }
+  .tag { display: inline-block; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .07em;
+    background: var(--ink); color: #fff; border-radius: 1mm; padding: .3mm 1.8mm; margin-bottom: 1.5mm; }
+  .tag.easy { background: var(--ok); } .tag.mid { background: var(--accent); } .tag.hard { background: var(--warn); }
+  .check { list-style: none; padding-left: 0; }
+  .check li { padding-left: 6mm; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 1mm; width: 3mm; height: 3mm;
+    border: 1.3px solid var(--ink); border-radius: .6mm; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; padding-left: 8mm; position: relative; margin-bottom: 2mm; break-inside: avoid; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 5.2mm; height: 5.2mm;
+    border-radius: 50%; background: var(--accent); color: #fff; font-size: 8.5pt; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; }
+  .path { font-weight: 500; color: var(--accent); }
+  kbd { font-family: 'JetBrains Mono', monospace; font-size: 8.4pt; border: 1px solid #b9b9c6; border-bottom-width: 2px;
+    border-radius: 1mm; padding: 0 1.3mm; background: #fff; white-space: nowrap; }
+
+  /* cover */
+  .cover { break-before: auto; height: 262mm; display: flex; flex-direction: column; justify-content: space-between;
+    background: #0d0d12; color: #f1f1f6; margin: -2mm; padding: 16mm 14mm; border-radius: 3mm; }
+  .cover .kicker { font-family: 'Major Mono Display', monospace; letter-spacing: .12em; font-size: 10pt; color: #a99bff; }
+  .cover h1 { font-size: 46pt; letter-spacing: -.02em; margin: 6mm 0 5mm; }
+  .cover .sub { font-size: 13pt; color: #c5c5d2; max-width: 130mm; }
+  .cover ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 10mm; font-size: 10.5pt; }
+  .cover ol li { border-top: 1px solid #33333f; padding: 2mm 0; margin: 0; break-inside: avoid; }
+  .cover ol span { font-family: 'Major Mono Display', monospace; color: #a99bff; margin-right: 3mm; }
+  .cover .rule { background: #1b1b24; border-radius: 2mm; padding: 4mm 5mm; font-size: 11pt; }
+  .cover .rule b { color: #a99bff; }
+  .flow { display: flex; align-items: stretch; gap: 1.5mm; margin: 2mm 0 3mm; break-inside: avoid; }
+  .flow div { flex: 1; background: var(--soft); border-radius: 1.5mm; padding: 2mm; font-size: 8.6pt; text-align: center; }
+  .flow div b { display: block; font-size: 9.4pt; }
+  .flow .arrow { flex: 0 0 auto; background: none; padding: 0; align-self: center; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<!-- ───────── COVER ───────── -->
+<div class="cover">
+  <div>
+    <div class="kicker">supervuoto ∴ field guide</div>
+    <h1>Reels,<br>from zero.</h1>
+    <div class="sub">How to film, sync sound and picture, edit and export Instagram Reels on a Mac — with free tools only. Written for someone who is good at photos and new to video.</div>
+  </div>
+  <div class="rule">
+    🎯 <b>The one idea to keep:</b> in a music reel the <b>audio is the master</b> and the picture serves it. Use the clean audio from your mix, never the phone's microphone, and cut the picture on the beat. Everything in this guide follows from that.
+  </div>
+  <ol>
+    <li><span>01</span>The specs, in one table</li>
+    <li><span>02</span>Three reel recipes</li>
+    <li><span>03</span>Filming</li>
+    <li><span>04</span>The free toolkit</li>
+    <li><span>05</span>Preparing the audio</li>
+    <li><span>06</span>Syncing audio and video</li>
+    <li><span>07</span>Assembling in DaVinci Resolve</li>
+    <li><span>08</span>Quality: export and upload</li>
+    <li><span>09</span>Terminal shortcuts (ffmpeg)</li>
+    <li><span>10</span>Checklists and fixes</li>
+  </ol>
+</div>
+
+<!-- ───────── 01 SPECS ───────── -->
+<section>
+  <h2><span class="n">01</span>The specs, in one table</h2>
+  <p class="lede">Set these once and stop thinking about them. Every later chapter assumes them.</p>
+
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Setting</th><th>Value</th></tr>
+        <tr><td>Shape</td><td><b>9:16 vertical</b></td></tr>
+        <tr><td>Resolution</td><td><b>1080 × 1920</b> px</td></tr>
+        <tr><td>Frame rate</td><td><b>30 fps</b>, the same from camera to export</td></tr>
+        <tr><td>Video codec</td><td>H.264, MP4 container</td></tr>
+        <tr><td>Video bitrate</td><td>12–15 Mbps</td></tr>
+        <tr><td>Audio</td><td>AAC, 48 kHz, stereo, 256–320 kbps</td></tr>
+        <tr><td>Loudness</td><td>about −14 LUFS, peaks under −1 dBTP</td></tr>
+        <tr><td>Colour</td><td>SDR (Rec.709). <b>HDR off.</b></td></tr>
+        <tr><td>Length</td><td>20–40 s is the sweet spot for a mix clip (Reels accept up to about 3 min)</td></tr>
+      </table>
+      <div class="box tip">
+        <p>💡 <b>Why 1080 and not 4K?</b> Instagram shrinks everything to 1080 wide and recompresses it. Uploading 4K only gives its compressor more to destroy. Film in 4K if you like (it lets you crop), but always <b>export 1080 × 1920</b>.</p>
+      </div>
+    </div>
+    <div>
+      <svg viewBox="0 0 270 480" width="100%" style="max-height:118mm" role="img" aria-label="Safe zones in a 9 by 16 reel frame">
+        <rect x="0" y="0" width="270" height="480" rx="8" fill="#17171d"/>
+        <rect x="0" y="0" width="270" height="62" fill="#b4460f" opacity=".45"/>
+        <rect x="0" y="368" width="270" height="112" fill="#b4460f" opacity=".45"/>
+        <rect x="238" y="62" width="32" height="306" fill="#b4460f" opacity=".3"/>
+        <rect x="15" y="62" width="223" height="306" fill="none" stroke="#7dffb8" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <rect x="0" y="60" width="270" height="360" fill="none" stroke="#a99bff" stroke-width="1.2"/>
+        <g font-family="Space Grotesk, Helvetica, sans-serif" fill="#fff">
+          <text x="135" y="36" font-size="11" text-anchor="middle">top ≈ 250 px: account, audio label</text>
+          <text x="126" y="205" font-size="13" font-weight="700" text-anchor="middle" fill="#7dffb8">SAFE ZONE</text>
+          <text x="126" y="223" font-size="10.5" text-anchor="middle">titles, faces, track IDs</text>
+          <text x="126" y="239" font-size="10.5" text-anchor="middle">go in here</text>
+          <text x="135" y="390" font-size="11" text-anchor="middle">bottom ≈ 450 px:</text>
+          <text x="135" y="405" font-size="11" text-anchor="middle">caption, username, buttons</text>
+          <text x="254" y="215" font-size="9.5" text-anchor="middle" transform="rotate(90 254 215)">like / share buttons</text>
+          <text x="6" y="55" font-size="8.5" fill="#c9bfff">grid crop (3:4) ↓</text>
+          <text x="6" y="432" font-size="8.5" fill="#c9bfff">grid crop (3:4) ↑</text>
+        </g>
+      </svg>
+      <p style="font-size:8.8pt;color:var(--dim)">Red = covered by Instagram's interface. Green dashes = where text is safe. Purple = what shows on your profile grid (a centred 3:4 crop). Pixel values are approximate; check the preview in the app before posting.</p>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <p>⚠️ <b>Europe, 50 Hz lights.</b> Indoor lighting in Italy flickers at 50 Hz, and LED club lights, CDJ screens and monitors flicker too. At 30 fps this can show up as dark rolling bands. If you see bands in a test shot, switch the camera <b>and</b> the project to <b>25 fps</b> for that shoot. Never mix frame rates inside one reel.</p>
+  </div>
+</section>
+
+<!-- ───────── 02 RECIPES ───────── -->
+<section>
+  <h2><span class="n">02</span>Three reel recipes</h2>
+  <p class="lede">Start with A. It uses skills you already have (a strong photo) and needs no filming and no syncing. Move to B and C when A feels boring.</p>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="tag easy">A · easiest</span>
+      <h4>🖼️ Still + sound</h4>
+      <p>One photo (the episode cover) with a very slow zoom, the track ID as text, 20–30 s of the mix underneath.</p>
+      <ul>
+        <li>No filming, no sync</li>
+        <li>Photo must be vertical or croppable to 9:16</li>
+        <li>10 minutes in Resolve, or one ffmpeg command (chapter 09)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag mid">B · medium</span>
+      <h4>✂️ B-roll montage</h4>
+      <p>5–8 short filmed shots (hands, records, street, light) cut on the beat over a mix excerpt.</p>
+      <ul>
+        <li>Filming, but <b>no sync</b>: the shots are silent pictures</li>
+        <li>The beat decides where the cuts go</li>
+        <li>Teaches you 90% of editing</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag hard">C · full</span>
+      <h4>🎛️ Booth clip</h4>
+      <p>You or a guest filmed while mixing, with the clean master audio replacing the phone sound.</p>
+      <ul>
+        <li>Needs real sync (chapter 06)</li>
+        <li>Most engaging: people see the music being made</li>
+        <li>Pick a transition or a drop</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>The shape of every reel</h3>
+  <div class="flow">
+    <div><b>0–2 s · Hook</b>The strongest image or the drop itself. No logo intro, no fade-in from black.</div>
+    <div class="arrow">→</div>
+    <div><b>2–25 s · Body</b>One idea. A change every 2–4 s (cut, zoom, new text) keeps eyes on it.</div>
+    <div class="arrow">→</div>
+    <div><b>Last 3 s · Exit</b>Episode name + where to listen. End on a beat so the loop feels clean.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="box tip">
+      <p>💡 <b>Choosing the excerpt.</b> Start the clip <b>1–2 bars before</b> a drop or a transition, so the payoff lands around second 3–5. Starting exactly on the drop wastes it: the viewer has not arrived yet.</p>
+    </div>
+    <div class="box tip">
+      <p>💡 <b>Text on screen.</b> Many people watch muted first. Burn in <b>artist – title</b> of the track and the episode name. Two lines maximum, inside the safe zone, on screen at least 2 s.</p>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <p>⚠️ <b>Copyright.</b> Reels with other people's tracks can be muted, blocked in some countries, or have reach limited, and there is no reliable way to predict it. Your own productions are safe. Short excerpts get flagged less often than long ones, but that is a tendency, not a rule. If a reel is muted, try a different excerpt.</p>
+  </div>
+</section>
+
+<!-- ───────── 03 FILMING ───────── -->
+<section>
+  <h2><span class="n">03</span>Filming</h2>
+  <p class="lede">Video is photography plus time. Your eye for framing and light already works. What is new: the frame must stay good for several seconds, and the shots must cut together.</p>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">📱 Phone setup (once)</h3>
+      <ul>
+        <li><b>Rear camera</b>, main lens (1×). The selfie camera and the ultra-wide are much worse in low light.</li>
+        <li><b>4K at 30 fps</b> if storage allows, otherwise 1080p at 30.</li>
+        <li><b>HDR video off.</b> iPhone: <span class="path">Settings → Camera → Record Video → HDR Video</span> off. HDR footage often looks washed out or too bright after upload.</li>
+        <li><b>Grid on</b> for level horizons.</li>
+        <li><b>Wipe the lens.</b> It is the cheapest quality upgrade there is.</li>
+        <li><b>Do Not Disturb</b> on, a few GB free.</li>
+      </ul>
+      <h3>🔒 Lock exposure and focus</h3>
+      <p>An image that brightens and darkens by itself is the clearest sign of amateur video.</p>
+      <ul>
+        <li>Long-press on the subject until <b>AE/AF Lock</b> appears.</li>
+        <li>Drag the sun icon <b>down a little</b>. Slightly dark footage can be recovered, blown highlights cannot.</li>
+        <li>In clubs and booths, expose for the <b>bright parts</b> (screens, lights) and let the rest fall to black.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">💡 Light</h3>
+      <ul>
+        <li>Phones need <b>a lot of light</b>. Noise and smearing in dark scenes get much worse after Instagram's compression.</li>
+        <li>Daytime: a <b>window to the side</b> of the subject. Turn off the room lights to avoid mixed colours.</li>
+        <li>Night or booth: one small lamp or LED panel aimed at the hands or decks is enough.</li>
+        <li>Never shoot towards a window unless you want a silhouette.</li>
+      </ul>
+      <h3>🧍 Stability</h3>
+      <ul>
+        <li><b>Static shots first.</b> A phone on a small tripod or leaning on a shelf beats any handheld shot.</li>
+        <li>Handheld: two hands, elbows against the ribs, breathe out, move from the hips.</li>
+        <li>If you move, move <b>slowly and in one direction</b>: a push-in, or a slide. No zooming with fingers while recording.</li>
+        <li>Shoot <b>vertical</b>. Cropping horizontal footage to 9:16 throws away two thirds of the picture.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>🎬 Shoot for the edit</h3>
+  <table>
+    <tr><th>Rule</th><th>What it means in practice</th></tr>
+    <tr><td><b>Three sizes</b></td><td>For each scene get a <b>wide</b> (the room), a <b>medium</b> (person and decks) and a <b>detail</b> (fingers on a fader, a spinning record, a VU meter). Cutting between sizes always works. Cutting between two similar shots looks like a mistake.</td></tr>
+    <tr><td><b>Handles</b></td><td>Press record, <b>count to 3</b>, do the action, count to 3, stop. The extra seconds are where you place the cut.</td></tr>
+    <tr><td><b>Short takes</b></td><td>8–15 s each, and more than you need: a 30 s reel uses 6–10 shots, so film 20.</td></tr>
+    <tr><td><b>Leave room</b></td><td>Keep the subject out of the top and bottom fifth of the frame (see the safe-zone drawing).</td></tr>
+    <tr><td><b>Booth clip (recipe C)</b></td><td>Let the phone record its own sound even though it is bad: it is the <b>reference</b> used for syncing. Clap once in view of the camera at the start as a backup. Record the take as one continuous file.</td></tr>
+  </table>
+</section>
+
+<!-- ───────── 04 TOOLKIT ───────── -->
+<section>
+  <h2><span class="n">04</span>The free toolkit</h2>
+  <p class="lede">One main editor, and a few helpers. Resolve, ffmpeg and QuickTime cost nothing and cover the whole guide; the rest is optional.</p>
+
+  <table>
+    <tr><th>Tool</th><th>Use it for</th><th>Notes</th></tr>
+    <tr><td><b>DaVinci Resolve</b> (free version)<br><span style="color:var(--dim);font-size:8.6pt">blackmagicdesign.com</span></td><td><b>Main editor.</b> Vertical timelines, automatic waveform sync, colour, titles, full export control.</td><td>Professional software, so it looks intimidating. You need about 5% of it, and chapter 07 covers exactly that. No watermark, no time limit.</td></tr>
+    <tr><td><b>CapCut</b> desktop</td><td>Fastest possible edit: templates, auto beat markers, auto captions.</td><td><b>Only partly free.</b> Many effects and templates are Pro-only, and the app can ask for Pro at export (watermark-free or 1080p on some projects). Optional: use it only if a test export comes out clean.</td></tr>
+    <tr><td><b>Edits</b> (Instagram's own app, Mac and phone)</td><td>Simple multi-track edits, trimming and text. The Mac app needs Apple silicon.</td><td>Free, no watermark (extra AI features may be paid). Fine for last-minute fixes, limited for sync work.</td></tr>
+    <tr><td><b>ffmpeg</b><br><span style="color:var(--dim);font-size:8.6pt">brew install ffmpeg</span></td><td>Terminal one-liners: still + audio reel, swapping audio, fixing phone footage, loudness.</td><td>Since you are comfortable in a terminal, this is often the quickest route. Chapter 09.</td></tr>
+    <tr><td><b>Ableton Live</b> (you have it)</td><td>Cutting and exporting the audio excerpt, finding the BPM.</td><td>Paid software, listed because you own it. Audacity (free) does the same job.</td></tr>
+    <tr><td><b>QuickTime Player</b></td><td>Checking a file, quick trims, <span class="path">Window → Show Movie Inspector</span> for resolution and frame rate.</td><td>Already on the Mac.</td></tr>
+  </table>
+
+  <div class="box warn">
+    <p>⚠️ <b>Why not iMovie?</b> iMovie on the Mac only makes horizontal 16:9 projects. Vertical video needs awkward workarounds, and it has no automatic audio sync. Skip it.</p>
+  </div>
+
+  <h3>📁 One folder per reel</h3>
+  <pre>Reels/
+  ep10-too-pop-to-die/
+    audio/     <span class="c">← excerpt.wav (48 kHz) from the master mix</span>
+    footage/   <span class="c">← clips straight from the phone (AirDrop)</span>
+    stills/    <span class="c">← cover photo, any graphics</span>
+    export/    <span class="c">← ep10-reel-01.mp4</span></pre>
+  <div class="box tip">
+    <p>💡 Bring footage from phone to Mac with <b>AirDrop</b> or a cable (Image Capture). Never through WhatsApp, Telegram or Messenger: they recompress the video and you lose quality before you even start. Do not move or rename files after importing them into Resolve, or it will lose track of them.</p>
+  </div>
+</section>
+
+<!-- ───────── 05 AUDIO ───────── -->
+<section>
+  <h2><span class="n">05</span>Preparing the audio</h2>
+  <p class="lede">Do this first. The audio excerpt defines the length and the rhythm of the reel, and the picture is built on top of it.</p>
+
+  <ol class="steps">
+    <li><b>Find the moment.</b> Open the master mix in Ableton (or just listen through). Note the time of a drop or transition and the <b>BPM</b> at that point.</li>
+    <li><b>Cut on bar lines.</b> Select from 1–2 bars before the moment to a natural phrase ending, usually 8, 16 or 32 bars. At 128 BPM, 16 bars = 30 s.</li>
+    <li><b>Add tiny fades.</b> A 10–20 ms fade in and a short fade out (or a hard cut exactly on a downbeat) prevents clicks.</li>
+    <li><b>Check loudness.</b> Aim for about <b>−14 LUFS integrated</b> with true peaks under <b>−1 dB</b>. A club master is usually much louder than that, and Instagram's AAC encoding can distort hot peaks. Turning the excerpt down is enough; chapter 09 has a one-line command that does it.</li>
+    <li><b>Export WAV, 48 kHz, 24 or 16 bit, stereo.</b> Video works at 48 kHz. A 44.1 kHz file also works (the editor converts it), but 48 avoids one conversion.</li>
+  </ol>
+
+  <h3>⏱️ Beat maths for cutting</h3>
+  <p>One beat lasts <b>60 ÷ BPM</b> seconds. At 30 fps that is <b>1800 ÷ BPM</b> frames. Cut on bars or half-bars, not on every beat.</p>
+  <table>
+    <tr><th>BPM</th><th>1 beat</th><th>Frames per beat (30 fps)</th><th>1 bar (4 beats)</th><th>16 bars</th></tr>
+    <tr><td>90</td><td>0.667 s</td><td>20</td><td>2.67 s</td><td>42.7 s</td></tr>
+    <tr><td>100</td><td>0.600 s</td><td>18</td><td>2.40 s</td><td>38.4 s</td></tr>
+    <tr><td>120</td><td>0.500 s</td><td>15</td><td>2.00 s</td><td>32.0 s</td></tr>
+    <tr><td>128</td><td>0.469 s</td><td>14.06</td><td>1.875 s</td><td>30.0 s</td></tr>
+    <tr><td>140</td><td>0.429 s</td><td>12.86</td><td>1.71 s</td><td>27.4 s</td></tr>
+    <tr><td>174</td><td>0.345 s</td><td>10.34</td><td>1.38 s</td><td>22.1 s</td></tr>
+  </table>
+  <div class="box tip">
+    <p>💡 Frames per beat is rarely a whole number, so do not cut by counting frames. <b>Put markers on the waveform by ear and eye</b> (chapter 07, step 5) and snap cuts to the markers.</p>
+  </div>
+</section>
+
+<!-- ───────── 06 SYNC ───────── -->
+<section>
+  <h2><span class="n">06</span>Syncing audio and video</h2>
+  <p class="lede">There are two different situations. Most of your reels will be the first, which needs no real sync at all.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag easy">Case 1</span>
+      <h4>The picture does not show the music being played</h4>
+      <p>Recipes A and B: photos, street shots, details. Nothing on screen has to match a specific sound.</p>
+      <p><b>What to do:</b> mute or delete the camera sound, lay the excerpt on the audio track, and place the <b>cuts on the beats</b>. That is all "sync" means here.</p>
+    </div>
+    <div class="card">
+      <span class="tag hard">Case 2</span>
+      <h4>The picture shows the performance</h4>
+      <p>Recipe C: hands on the mixer, someone dancing to that exact track. Picture and sound must line up within <b>one frame</b> (33 ms). Two frames off already looks wrong.</p>
+      <p><b>What to do:</b> align the clean master to the camera's own bad sound, then mute the camera sound. Methods below.</p>
+    </div>
+  </div>
+
+  <h3>Method 1 · Automatic, by waveform (Resolve)</h3>
+  <ol class="steps">
+    <li>Put the video clip on the timeline (with its camera sound on audio track A1) and drop the master excerpt on <b>A2</b>, roughly underneath.</li>
+    <li>Select both clips, right-click, <span class="path">Auto Align Clips → Based on Waveform</span>. Resolve compares the two sounds and slides the master into place.</li>
+    <li>Play it with both tracks on. If you hear <b>one clean sound</b>, it is aligned. If you hear a slap-back echo or flam, it is slightly off: use method 2 to finish.</li>
+    <li><b>Mute A1</b> (the camera sound) with the <b>M</b> button on the track header. Keep it there, muted, in case you need to re-sync.</li>
+  </ol>
+  <p style="font-size:9.4pt;color:var(--dim)">Alternative before editing: in the Media Pool select the video and the audio file, right-click, <span class="path">Auto Sync Audio → Based on Waveform</span>. The clip then carries the good audio wherever you use it. Auto sync needs the camera to have recorded a recognisable version of the same music; in a very loud or echoing room it can fail.</p>
+
+  <h3>Method 2 · Manual, by eye</h3>
+  <ol class="steps">
+    <li>Make the audio tracks tall (drag the track edge) and zoom in until you see individual <b>kick-drum spikes</b>.</li>
+    <li>Find the same spike in both waveforms: the clap, or the first kick after a breakdown.</li>
+    <li>Turn snapping off (<kbd>N</kbd>), drag the master until the spikes sit above each other, then nudge one frame at a time with <kbd>,</kbd> and <kbd>.</kbd></li>
+    <li>Check at the <b>start and at the end</b> of the clip. Aligned at the start but not at the end means drift (below).</li>
+  </ol>
+
+  <div class="box warn">
+    <p>⚠️ <b>Drift: in sync at the start, out of sync later.</b> Phones record with a <b>variable frame rate</b>, which editors handle poorly on longer clips. For a 30 s reel it is rarely visible. If it is, convert the footage to a constant frame rate before importing (command in chapter 09) and sync again.</p>
+  </div>
+  <div class="box ok">
+    <p>✅ <b>Final test for any synced reel:</b> watch a hand hitting a cue button or a fader slam at full size. The sound and the movement must feel like one event. If the sound seems early, move the audio one frame later, and the reverse.</p>
+  </div>
+</section>
+
+<!-- ───────── 07 RESOLVE ───────── -->
+<section>
+  <h2><span class="n">07</span>Assembling in DaVinci Resolve</h2>
+  <p class="lede">Resolve has seven "pages" (the icons along the bottom). You need three: <b>Edit</b>, a touch of <b>Color</b>, and <b>Deliver</b>. Ignore the rest for now.</p>
+
+  <ol class="steps">
+    <li><b>New project, vertical settings, before importing anything.</b> <span class="path">File → Project Settings → Master Settings</span>: timeline resolution <b>Custom, 1080 × 1920</b> (or tick <i>Use vertical resolution</i> on 1920 × 1080 HD), timeline frame rate <b>30</b>, playback frame rate 30. The frame rate cannot be changed once clips are in the timeline.</li>
+    <li><b>Make clips fill the frame.</b> Same window, <span class="path">Image Scaling → Input Scaling → Scale full frame with crop</span>. Horizontal photos and clips are then cropped to fill 9:16, with no black bars.</li>
+    <li><b>Import.</b> Go to the <b>Edit</b> page and drag your <code>audio</code>, <code>footage</code> and <code>stills</code> folders into the Media Pool (top left). If Resolve asks to change the project frame rate to match the clips, answer <b>Don't Change</b>.</li>
+    <li><b>Audio first.</b> Drag the excerpt onto the timeline. Its length is now the length of the reel.</li>
+    <li><b>Mark the beats.</b> Play (<kbd>Space</kbd>) and tap <kbd>M</kbd> on each bar or half-bar, with nothing selected so the markers land on the timeline ruler. Fix misplaced ones by dragging them onto the waveform spikes.</li>
+    <li><b>Lay in the pictures.</b> Double-click a clip to open it in the left viewer, set the part you want with <kbd>I</kbd> (in) and <kbd>O</kbd> (out), drag it to video track V1. Start with your <b>best shot as the first 2 seconds</b>.</li>
+    <li><b>Trim to the markers.</b> With snapping on (<kbd>N</kbd>), drag clip edges until they snap to markers. Cut a clip in two with <kbd>⌘B</kbd>. Delete a piece and close the gap with <kbd>⇧⌫</kbd>.</li>
+    <li><b>Reframe.</b> Select a clip, open the <b>Inspector</b> (top right): <i>Zoom</i> and <i>Position</i> decide what part of the image is visible. For photos, switch on <b>Dynamic Zoom</b> in the Inspector for a slow automatic push-in.</li>
+    <li><b>Text.</b> <span class="path">Effects → Titles → Text</span>, drag it onto V2 above the picture, type in the Inspector. Keep it in the safe zone. One font, one size, white with a soft drop shadow, for the whole reel.</li>
+    <li><b>Camera sound.</b> Mute the camera audio track (recipe C), or delete camera audio completely for B-roll: <kbd>⌥</kbd>-click the audio part of a clip and press <kbd>⌫</kbd>.</li>
+    <li><b>Colour, lightly.</b> On the <b>Color</b> page, for each clip adjust only the wheels' master <i>Offset</i> (brightness), <i>Contrast</i> and <i>Saturation</i> until the shots look like they belong together. To copy a grade to another clip, select the new clip and middle-click the graded one, or use <kbd>⌘C</kbd> / <kbd>⌘V</kbd> on the node.</li>
+    <li><b>Watch it through, full screen, twice.</b> Once with sound, once muted. Fix whatever bothers you the second time.</li>
+  </ol>
+
+  <div class="newpage" style="height:0"></div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">⌨️ The only shortcuts you need</h3>
+      <table>
+        <tr><td><kbd>Space</kbd></td><td>Play / stop</td></tr>
+        <tr><td><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Reverse / stop / forward (press again for faster)</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>One frame back / forward</td></tr>
+        <tr><td><kbd>I</kbd> <kbd>O</kbd></td><td>Mark in / out</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Add marker</td></tr>
+        <tr><td><kbd>⌘B</kbd></td><td>Cut clip at playhead</td></tr>
+        <tr><td><kbd>⇧⌫</kbd></td><td>Delete and close the gap</td></tr>
+        <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>Nudge selected clip one frame</td></tr>
+        <tr><td><kbd>N</kbd></td><td>Snapping on / off</td></tr>
+        <tr><td><kbd>⇧Z</kbd></td><td>Fit the whole timeline in view</td></tr>
+        <tr><td><kbd>⌘Z</kbd></td><td>Undo (use it freely)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">🧠 Editing taste, in six lines</h3>
+      <ul>
+        <li><b>Hard cuts only.</b> No star wipes, no spin transitions. A cut on the beat is the transition.</li>
+        <li><b>Vary the length.</b> Long shot in the breakdown, quick cuts into the drop.</li>
+        <li><b>Change size at every cut:</b> wide → detail → medium.</li>
+        <li><b>Cut on movement.</b> A cut in the middle of a hand moving is invisible.</li>
+        <li><b>When unsure, shorten.</b> If you wonder whether a shot is too long, it is.</li>
+        <li><b>One look.</b> Same text style, same colour mood, every reel. That is what makes a feed look like a project and not a collection.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 08 EXPORT ───────── -->
+<section>
+  <h2><span class="n">08</span>Quality: export and upload</h2>
+  <p class="lede">Instagram always recompresses. The goal is to hand it a clean, standard file so its compression does the least damage, and to stop anything else from compressing it on the way.</p>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">📤 Resolve, Deliver page</h3>
+      <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Render preset</td><td>Custom Export</td></tr>
+        <tr><td>Format / Codec</td><td>MP4 / H.264</td></tr>
+        <tr><td>Resolution</td><td>Custom, <b>1080 × 1920</b></td></tr>
+        <tr><td>Frame rate</td><td>30 (same as timeline)</td></tr>
+        <tr><td>Quality</td><td><b>Restrict to 12000–15000 kb/s</b></td></tr>
+        <tr><td>Audio codec</td><td>AAC, highest bitrate offered, 48 kHz</td></tr>
+      </table>
+      <p>Then <b>Add to Render Queue → Render All</b>. A 30 s reel comes out at roughly 50 MB.</p>
+      <div class="box ok">
+        <p>✅ <b>Check the file before sending it.</b> Open it in QuickTime, press <kbd>⌘I</kbd>: it must say 1080 × 1920, 30 fps, H.264, AAC. Watch it once at full size and listen on headphones.</p>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">📲 Getting it onto Instagram</h3>
+      <ol class="steps">
+        <li><b>AirDrop</b> the MP4 to your phone (or iCloud Drive). Not WhatsApp, not Telegram.</li>
+        <li>In Instagram: <span class="path">Settings → Media quality → Upload at highest quality</span> <b>on</b>. This is off by default and is the most common cause of mushy reels.</li>
+        <li>Upload on <b>good Wi-Fi</b>. On a weak connection Instagram can upload a lower-quality version.</li>
+        <li>Do not add Instagram filters or its own music on top. Post the file as it is. Text and stickers added in-app are fine.</li>
+        <li><b>Cover:</b> choose a frame or upload an image, then adjust the grid crop so the profile grid looks intentional.</li>
+        <li>Keep <b>Also share to feed</b> on if you want it on your grid.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>🔍 What actually decides how good it looks</h3>
+  <table>
+    <tr><th>Factor</th><th>Why it matters</th><th>What to do</th></tr>
+    <tr><td><b>Light at the shoot</b></td><td>Noise is random detail. Compression spends its data on the noise and smears everything else.</td><td>More light, lower exposure in dark scenes. This matters more than any export setting.</td></tr>
+    <tr><td><b>Stability</b></td><td>Shaky footage changes every pixel in every frame, which is the hardest thing to compress.</td><td>Tripod or static shots.</td></tr>
+    <tr><td><b>Fine texture and grain</b></td><td>Film grain, glitter, confetti, heavy fog turn into blocks after upload.</td><td>Use grain overlays sparingly. Test one before committing to a look.</td></tr>
+    <tr><td><b>Exact 1080 × 1920</b></td><td>Any other size gets rescaled by Instagram, which softens it.</td><td>Export exactly that.</td></tr>
+    <tr><td><b>HDR</b></td><td>HDR files get converted unpredictably.</td><td>Shoot and export SDR.</td></tr>
+    <tr><td><b>Audio level</b></td><td>A master at 0 dB can crackle after AAC encoding.</td><td>Peaks under −1 dB, about −14 LUFS.</td></tr>
+  </table>
+</section>
+
+<!-- ───────── 09 FFMPEG ───────── -->
+<section>
+  <h2><span class="n">09</span>Terminal shortcuts (ffmpeg)</h2>
+  <p class="lede">Install once with <code>brew install ffmpeg</code>. These cover the jobs where opening an editor is overkill. Replace the file names and times with your own.</p>
+
+  <h3>🖼️ Recipe A in one command: still photo + mix excerpt</h3>
+  <p>Takes 30 s of the mix starting at 12:30, puts the cover under it, crops to 9:16, exports to spec.</p>
+  <pre>ffmpeg -loop 1 -framerate 30 -i cover.jpg \
+       -ss 00:12:30 -i mix.wav \
+       -t 30 \
+       -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p" \
+       -c:v libx264 -preset slow -crf 18 -r 30 \
+       -af "afade=t=in:d=0.02,afade=t=out:st=29.5:d=0.5" \
+       -c:a aac -b:a 256k -ar 48000 \
+       -movflags +faststart reel.mp4</pre>
+
+  <h3>🔊 Bring an excerpt to reel loudness</h3>
+  <pre>ffmpeg -ss 00:12:30 -t 30 -i mix.wav \
+       -af "loudnorm=I=-14:TP=-1:LRA=11" -ar 48000 excerpt.wav</pre>
+
+  <h3>📱 Fix phone footage before editing (constant 30 fps, SDR-friendly H.264)</h3>
+  <p>Use when sync drifts or Resolve plays a clip badly.</p>
+  <pre>ffmpeg -i IMG_1234.MOV -vf "fps=30" \
+       -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
+       -c:a aac -b:a 256k -ar 48000 clip_cfr.mp4</pre>
+
+  <h3>🎛️ Replace the camera sound with the master (already aligned)</h3>
+  <p>If the master starts 1.25 s into the video, add <code>-itsoffset 1.25</code> before the second <code>-i</code>. For anything fiddlier, sync in Resolve.</p>
+  <pre>ffmpeg -i video.mp4 -i master.wav \
+       -map 0:v -map 1:a -c:v copy \
+       -c:a aac -b:a 256k -ar 48000 -shortest out.mp4</pre>
+
+  <h3>🔎 Inspect a file</h3>
+  <pre>ffprobe -hide_banner reel.mp4   <span class="c"># resolution, fps, codecs, bitrate, duration</span></pre>
+
+  <div class="box tip">
+    <p>💡 <code>-crf</code> is quality: lower is better and bigger. 18 is visually clean, 16 is generous. <code>-movflags +faststart</code> lets the file start playing before it is fully loaded, which upload services prefer.</p>
+  </div>
+</section>
+
+<!-- ───────── 10 CHECKLISTS ───────── -->
+<section>
+  <h2><span class="n">10</span>Checklists and fixes</h2>
+  <p class="lede">Print these two pages.</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h4>🎥 Before filming</h4>
+      <ul class="check">
+        <li>Lens wiped</li>
+        <li>Rear camera, 1× lens</li>
+        <li>4K or 1080p, 30 fps</li>
+        <li>HDR video off</li>
+        <li>Vertical, grid on</li>
+        <li>Exposure and focus locked</li>
+        <li>Test shot checked for flicker bands</li>
+        <li>Do Not Disturb on</li>
+        <li>Wide, medium and detail of each scene</li>
+        <li>3 s before and after every action</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>✂️ Before export</h4>
+      <ul class="check">
+        <li>Timeline 1080 × 1920, 30 fps</li>
+        <li>First 2 s is the strongest image</li>
+        <li>Cuts sit on beats</li>
+        <li>Camera sound muted</li>
+        <li>Sync checked at start and end</li>
+        <li>Text inside the safe zone</li>
+        <li>Track ID and episode name on screen</li>
+        <li>No black frames at start or end</li>
+        <li>Audio peaks under −1 dB</li>
+        <li>Watched once muted</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>📲 Before posting</h4>
+      <ul class="check">
+        <li>File checked: 1080 × 1920, H.264, AAC</li>
+        <li>Sent by AirDrop</li>
+        <li>"Upload at highest quality" on</li>
+        <li>On Wi-Fi</li>
+        <li>No in-app filter</li>
+        <li>Cover and grid crop chosen</li>
+        <li>Caption, guest tagged</li>
+        <li>Where to listen in the caption</li>
+        <li>Watched on the phone after posting</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>🩹 When something looks or sounds wrong</h3>
+  <table>
+    <tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Blurry or blocky after upload</td><td>Highest-quality upload off, weak connection, file sent through a chat app, or dark noisy footage</td><td>Toggle the setting, re-send by AirDrop, upload on Wi-Fi. If it persists, the footage needs more light.</td></tr>
+    <tr><td>Colours washed out or too bright</td><td>HDR footage</td><td>Turn HDR off on the phone. For existing clips, convert with the chapter 09 command or re-shoot.</td></tr>
+    <tr><td>Black bars at the sides or top</td><td>Timeline is not 1080 × 1920, or scaling is set to fit</td><td>Check Project Settings. Set Input Scaling to <i>Scale full frame with crop</i>, or raise Zoom in the Inspector.</td></tr>
+    <tr><td>Sound and picture slide apart</td><td>Variable frame rate footage, or mismatched project frame rate</td><td>Convert footage to constant 30 fps, check the timeline is 30, sync again.</td></tr>
+    <tr><td>Echo or doubled sound</td><td>Camera audio still playing with the master</td><td>Mute the camera audio track.</td></tr>
+    <tr><td>Dark bands rolling through the picture</td><td>50 Hz lights or LED screens against 30 fps</td><td>Shoot that scene at 25 fps and make the whole reel 25 fps.</td></tr>
+    <tr><td>Crackly or harsh audio after upload</td><td>Excerpt too loud</td><td>Lower it to about −14 LUFS with peaks under −1 dB and export again.</td></tr>
+    <tr><td>Text hidden behind the caption or buttons</td><td>Outside the safe zone</td><td>Move it towards the centre (chapter 01 drawing).</td></tr>
+    <tr><td>Reel muted or blocked</td><td>Copyright match on the music</td><td>Try another excerpt, or use your own production.</td></tr>
+    <tr><td>Jerky playback while editing</td><td>4K phone footage is heavy to decode</td><td><span class="path">Playback → Timeline Proxy Resolution → Half</span>. It affects the preview only, not the export.</td></tr>
+  </table>
+
+  <div class="box tip">
+    <p>🚀 <b>First week plan.</b> Day 1: install Resolve and ffmpeg, make one recipe A reel with the terminal command. Day 2: rebuild the same reel in Resolve, adding a slow zoom and a track ID. Day 3: film 20 short B-roll shots. Day 4: cut them on the beat. Post, look at it on the phone, note one thing to improve, repeat.</p>
+  </div>
+</section>
+
+</body>
+</html>
