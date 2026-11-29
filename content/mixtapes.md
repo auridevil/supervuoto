@@ -5,6 +5,25 @@ Fields: date (required), category, artist, artist-instagram, artist-soundcloud,
 youtube / soundcloud / mixcloud (at least one), cover, cover-credit,
 cover-credit-url, tags — then free description paragraphs.
 
+## Background Radiation 02 - Gentle Disturbances
+
+- date: 2026-11-29
+- category: background radiation
+- artist: luca seoni
+- artist-instagram: https://www.instagram.com/seoni88/
+- artist-soundcloud: https://soundcloud.com/seoni-61844077
+- artist-from: italy
+- artist: bozzystep
+- artist-instagram: https://www.instagram.com/samuelebozzy/
+- artist-from: italy
+- soundcloud: https://soundcloud.com/supervuoto/gentledisturbances
+- cover: /covers/br02-gentle-disturbances.jpg
+- cover-credit: nntnntnnt_
+- cover-credit-url: https://www.instagram.com/nntnntnnt_/
+- tags: ambient, drone, experimental
+
+The second transmission of background radiation. Luca Seoni takes the first thirty-five minutes, then bozzystep carries it on. Slow, low and quiet, with small disturbances in the signal.
+
 ## Supervuoto Episode 11 BIT - Advanced Beat Problems
 
 - date: 2026-11-20
