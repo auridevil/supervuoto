@@ -20,9 +20,9 @@ cover-credit-url, tags — then free description paragraphs.
 - cover: /covers/br02-gentle-disturbances.jpg
 - cover-credit: nntnntnnt_
 - cover-credit-url: https://www.instagram.com/nntnntnnt_/
-- tags: ambient, drone, experimental
+- tags: drone, ambient, shoegaze, experimental
 
-The second transmission of background radiation. Luca Seoni takes the first thirty-five minutes, then bozzystep carries it on. Slow, low and quiet, with small disturbances in the signal.
+The second transmission of background radiation. A slow, meditative journey through drone, ambient and shoegaze. Luca Seoni takes the first thirty-five minutes, then bozzystep carries it on. Nothing hurries, and every disturbance is gentle.
 
 ## Supervuoto Episode 11 BIT - Advanced Beat Problems
 
