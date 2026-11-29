@@ -90,6 +90,13 @@ export const PARTICIPANTS = [
     from: 'italy',
   },
   {
+    name: 'wez',
+    kind: 'dj',
+    instagram: null,
+    soundcloud: null,
+    mixcloud: null,
+  },
+  {
     name: 'bienoise',
     kind: 'dj',
     instagram: 'https://www.instagram.com/bienoise/',

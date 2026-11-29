@@ -5,6 +5,51 @@ Fields: date (required), category, artist, artist-instagram, artist-soundcloud,
 youtube / soundcloud / mixcloud (at least one), cover, cover-credit,
 cover-credit-url, tags — then free description paragraphs.
 
+## Supervuoto Episode 11 BIT - Advanced Beat Problems
+
+- date: 2026-11-20
+- category: supervuoto
+- artist: elmozzo
+- artist: wez
+- soundcloud: https://soundcloud.com/supervuoto/advancedbeatproblems
+- cover: /covers/ep11-advanced-beat-problems.jpg
+- cover-credit: photo by Fede Chiesa
+- cover-credit-url: https://www.instagram.com/_riccio_skizzo_/
+- tags: drum and bass, beats, bass music, electronic
+
+Roses at dusk, and a problem with the beat. The first half bends between broken beats, hazy electronics and rolling drum and bass. The second goes deeper and darker: halftime weight, sub pressure and sharp, minimal drums. Advanced, as promised.
+
+### elmozzo
+
+- Dirty Art Club - Napalm Skyline
+- Tsuruda - Field Of Cranes
+- Suff Daddy - Dr. Banard
+- FindMyName - Senshi
+- josh pan & X&G - Platinum
+- Sleepnet - First Light
+- Toxe - Honey Island
+- X&G & DJ RayRay feat. Josh Pan - Closer
+- Tsuruda - Jokes
+- Flava D & Stush - Energy
+- Alix Perez, HIJINX - Evil Twin
+- Culprate & Keota feat. Sophie Meiers - Mechanic Heartbeat
+- Etch, Nico Lindsay & Tranq Sinatra - Photosynthesis
+- Neffa - L'incognita
+
+### wez
+
+- Forest Drive West - Last Day
+- Kodama - Black Ice
+- Overlook - Magick
+- TRC2 - Sub Rhythm
+- Sam KDC - Burn It Down
+- Dailiv - Landmark
+- Conman - Tempting Fate
+- Inner Terrain - Contemplation Gap
+- Outer Heaven - Trapline
+- Homemade Weapons - Malice
+- Roho - Totemz
+
 ## Supervuoto Episode 10 BIT - Too Pop To Die
 
 - date: 2026-11-06
