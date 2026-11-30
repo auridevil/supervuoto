@@ -32,7 +32,7 @@ The second transmission of background radiation. A slow, meditative journey thro
 - artist: wez
 - soundcloud: https://soundcloud.com/supervuoto/advancedbeatproblems
 - cover: /covers/ep11-advanced-beat-problems.jpg
-- cover-credit: photo by Fede Chiesa
+- cover-credit: fede chiesa
 - cover-credit-url: https://www.instagram.com/_riccio_skizzo_/
 - tags: drum and bass, beats, bass music, electronic
 

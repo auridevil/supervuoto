@@ -124,6 +124,13 @@ export const PARTICIPANTS = [
     from: 'italy',
   },
   {
+    name: 'fede chiesa',
+    kind: 'lens',
+    instagram: 'https://www.instagram.com/_riccio_skizzo_/',
+    soundcloud: null,
+    mixcloud: null,
+  },
+  {
     name: 'leonardo giacone',
     kind: 'lens',
     instagram: 'https://www.instagram.com/leonardo.giac.one/',
