@@ -1,0 +1,130 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cover from '../../../components/Cover.astro';
+import PlayButton from '../../../components/PlayButton.astro';
+import YouTube from '../../../components/YouTube.astro';
+import Avatar from '../../../components/Avatar.astro';
+import { episodes, splitTrack, sigilSvg, personByName, pageDescription, SITE_URL, RADIO_URL, RADIO_NAME } from '../../../lib/data.js';
+
+export function getStaticPaths() {
+  return episodes.map((e) => ({ params: { line: e.line, title: e.slug }, props: { e } }));
+}
+
+const { e } = Astro.props;
+const PLATFORM_LABEL = { soundcloud: 'soundcloud', mixcloud: 'mixcloud', youtube: 'youtube', wanderer: 'wanderer (3d)' };
+
+const who = [
+  ...(e.artists || []).map((a) => ({ name: a.name, role: 'plays', person: personByName(a.name) })),
+  ...(e.cover?.credit ? [{ name: e.cover.credit, role: 'cover', person: personByName(e.cover.credit), url: e.cover.creditUrl }] : []),
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicPlaylist',
+  name: e.name,
+  url: SITE_URL + e.url,
+  datePublished: e.date,
+  genre: e.tags || [],
+  image: e.image,
+  description: (e.description || '').split('\n\n')[0] || undefined,
+  numTracks: e.trackCount,
+  track: (e.tracklists || []).flatMap((l) => l.tracks || []).map((t) => {
+    const { artist, title } = splitTrack(t);
+    return { '@type': 'MusicRecording', name: title, ...(artist ? { byArtist: { '@type': 'MusicGroup', name: artist } } : {}) };
+  }),
+};
+---
+<Base title={e.name} description={pageDescription(e)} image={e.image} ogType="music.playlist" jsonLd={jsonLd}>
+  <div class="wrap">
+    <p class="crumbs">
+      <a href="/mix/">transmissions</a> / <a href={`/mix/${e.line}/`}>{e.lineInfo.name}</a> / {e.code}
+    </p>
+    <div class="episode">
+      <aside class="rail" aria-label="about this transmission">
+        <Cover episode={e} eager />
+        {e.cover?.credit && <p class="meta" style="margin:-12px 0 0">cover · photo by {e.cover.credit}</p>}
+        <div>
+          <h2>who</h2>
+          <ul class="who">
+            {who.map((w) => (
+              <li>
+                <Avatar name={w.name} size={34} />
+                <span>
+                  {w.person ? <a href={w.person.url}>{w.name} →</a> : w.url ? <a href={w.url} rel="noopener">{w.name} ↗</a> : w.name}
+                  <span class="role"> · {w.role}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="meta">
+          broadcast on <a href={RADIO_URL} rel="noopener">{RADIO_NAME}</a>, friday 18–19 + saturday 21–22 (Italy).
+        </p>
+      </aside>
+
+      <article>
+        <div class="ep-intro">
+          <div>
+            <p class="kicker">
+              <Fragment set:html={sigilSvg(e.category, { size: 15 })} />
+              {e.lineInfo.name} · {e.code} · <time datetime={e.date}>{e.date.replaceAll('-', '.')}</time>
+              {e.trackCount > 0 && <> · {e.trackCount} tracks</>}
+            </p>
+            <h1 class="glitch" data-text={e.name}>{e.name}</h1>
+            <p class="byline">
+              {(e.artists || []).map((a, i) => {
+                const p = personByName(a.name);
+                return (
+                  <>
+                    {i > 0 && ' vs '}
+                    {p ? <a href={p.url}>{a.name}</a> : a.name}
+                  </>
+                );
+              })}
+            </p>
+            <div class="row" style="margin:22px 0">
+              <PlayButton episode={e} label="▶ play here" />
+              {Object.entries(e.links || {}).map(([k, url]) => (
+                <a class="chip" href={url} rel="noopener">{PLATFORM_LABEL[k] || k} ↗</a>
+              ))}
+            </div>
+            {e.tags?.length > 0 && <ul class="tags" aria-label="genres">{e.tags.map((t) => <li>{t}</li>)}</ul>}
+          </div>
+          <div>
+            {e.description && e.description.split('\n\n').map((p) => <p class="lede">{p}</p>)}
+            {e.youtubeId && (
+              <div style="margin-top:20px">
+                <YouTube id={e.youtubeId} title={e.name} />
+                <p class="meta" style="margin-top:6px"><a href={`/video/${e.slug}/`}>video page →</a></p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {e.tracklists?.length > 0 && (
+          <section class="tracklist" aria-labelledby="tl">
+            <h2 id="tl">tracklist</h2>
+            <div class="sides">
+              {e.tracklists.map((list) => (
+                <div class="side">
+                  <h3>{list.label}</h3>
+                  <ol>
+                    {(list.tracks || []).map((t) => {
+                      const { artist, title } = splitTrack(t);
+                      return <li>{artist && <span class="ta">{artist}</span>}<span class="td">{title}</span></li>;
+                    })}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="more transmissions">
+      {e.prev && <a class="prev" href={e.prev.url}><span class="dir">← previous · {e.prev.code}</span><span class="t">{e.prev.name}</span></a>}
+      {e.next && <a class="next" href={e.next.url}><span class="dir">next · {e.next.code} →</span><span class="t">{e.next.name}</span></a>}
+    </nav>
+  </div>
+</Base>

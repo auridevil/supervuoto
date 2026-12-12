@@ -25,6 +25,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # showcase of the new multi-page site at supervuoto.org/next/
+      # (reuses the mixtapes.json the step above just built)
+      - run: npm ci --prefix site-next
+      - run: npm run build:showcase --prefix site-next
+      - run: cp -R site-next/dist dist/next
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

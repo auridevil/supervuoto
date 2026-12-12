@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import CoverWall from '../components/CoverWall.astro';
+import PlayButton from '../components/PlayButton.astro';
+import YouTube from '../components/YouTube.astro';
+import Avatar from '../components/Avatar.astro';
+import Logo from '../components/Logo.astro';
+import { episodes, videos, papers, people } from '../lib/data.js';
+
+const latest = episodes[0];
+const video = videos[0];
+const paper = papers[0];
+const faces = people.slice(0, 8);
+
+// Old links: /#<id> and /#collective forward to the real pages.
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const HASH_MAP = Object.fromEntries(episodes.map((e) => [e.id, B + e.url]));
+HASH_MAP.collective = `${B}/collective/`;
+---
+<Base>
+  <script is:inline slot="head" define:vars={{ HASH_MAP }}>
+    (function () {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (h && HASH_MAP[h]) location.replace(HASH_MAP[h]);
+    })();
+  </script>
+
+  <header class="masthead">
+    <Logo size={72} />
+    <h1 class="masthead-title"><span class="glitch" data-text="SUPERVUOTO">SUPERVUOTO</span></h1>
+    <p class="tagline">transmissions from the super-void</p>
+  </header>
+
+  <section class="hero" aria-labelledby="latest-title">
+    <div class="hero-text">
+      <p class="kicker">latest transmission · {latest.code} · {latest.lineInfo.name}</p>
+      <h2 id="latest-title" class="hero-title glitch" data-text={latest.name} style={`--len:${Math.max(8, ...latest.name.split(/\s+/).map((w) => w.length))}`}>{latest.name}</h2>
+      <p class="byline">{latest.byline}</p>
+      <p class="meta"><time datetime={latest.date}>{latest.date.replaceAll('-', '.')}</time></p>
+      {latest.description && <p class="lede">{latest.description.split('\n\n')[0]}</p>}
+      <div class="row" style="margin-top:22px">
+        <PlayButton episode={latest} />
+        <a class="btn" href={latest.url}>{latest.trackCount ? 'tracklist →' : 'open →'}</a>
+      </div>
+    </div>
+    <a class="hero-art" href={latest.url} aria-label={`open ${latest.name}`} tabindex="-1">
+      <Cover episode={latest} eager />
+    </a>
+  </section>
+
+  <div class="wrap stack" style="margin-top:clamp(48px, 6vw, 96px)">
+    <section aria-labelledby="signals">
+      <div class="section-head">
+        <h2 id="signals">signals</h2>
+        <a href="/mix/">all {episodes.length} transmissions →</a>
+      </div>
+      <CoverWall episodes={episodes.slice(1)} />
+    </section>
+
+    <section class="split" aria-label="statement">
+      <div>
+        <p class="statement">
+          We open a frequency into the <em>super-void</em>: stranger signals, gathered from nowhere and beamed
+          back <em>to whoever is listening</em>.
+        </p>
+        <p class="manifesto">against perfection · against definition · slop against slop</p>
+      </div>
+      <div>
+        <p class="lede">On air every friday 18–19 and saturday 21–22 on back in town radio. Everything that goes out ends up here.</p>
+        <a class="btn" href="/about/">about the void →</a>
+      </div>
+    </section>
+
+    <section class="doors" aria-label="more">
+      <div class="door">
+        <h2><a href="/video/">video →</a></h2>
+        {video && <YouTube id={video.youtubeId} title={video.title} />}
+        {video && <a href={`/video/${video.slug}/`}>{video.title}</a>}
+      </div>
+      <a class="door" href={paper.url}>
+        <h2>paper →</h2>
+        <span style="font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,2.4rem);line-height:1.1" lang={paper.lang}>{paper.title}</span>
+        <span class="lede" lang={paper.lang}>{paper.summary}</span>
+      </a>
+      <a class="door" href="/collective/">
+        <h2>collective →</h2>
+        <span class="faces">{faces.map((p) => <Avatar name={p.name} size={44} />)}</span>
+        <span class="lede">{people.length} voices: transmitters and lens. The array is open.</span>
+      </a>
+    </section>
+  </div>
+</Base>

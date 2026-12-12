@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import CoverWall from '../../components/CoverWall.astro';
+import { episodes, lineSlugs, LINES, episodesInLine } from '../../lib/data.js';
+---
+<Base title="transmissions" description={`All ${episodes.length} supervuoto transmissions: bit and background radiation mixes with full tracklists.`}>
+  <div class="wrap">
+    <div class="split" style="margin-bottom:32px">
+      <h1>transmissions</h1>
+      <p class="lede">Every mix broadcast from the super-void, newest first. Each one has its own page with the tracklist.</p>
+    </div>
+    <ul class="chips" aria-label="lines">
+      <li><a class="chip" href="/mix/" aria-current="page">everything {episodes.length}</a></li>
+      {lineSlugs.map((l) => (
+        <li><a class="chip" href={`/mix/${l}/`}>{LINES[l]?.name ?? l} {episodesInLine(l).length}</a></li>
+      ))}
+    </ul>
+    <CoverWall episodes={episodes} />
+  </div>
+</Base>

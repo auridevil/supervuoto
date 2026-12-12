@@ -1,0 +1,15 @@
+---
+interface Props { episode: any; label?: string; primary?: boolean }
+const { episode: e, label = '▶ play', primary = true } = Astro.props;
+---
+{e.play && (
+  <button
+    type="button"
+    class:list={['btn', { primary }]}
+    data-play-src={e.play.src}
+    data-play-height={e.play.height}
+    data-play-title={`${e.name} · ${e.byline}`}
+    data-play-href={e.url}
+    aria-label={`play ${e.name} by ${e.byline}`}
+  >{label}</button>
+)}

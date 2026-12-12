@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { INSTAGRAM_URL } from '../../lib/data.js';
+---
+<Base title="transmit with us" description="The void is always listening for new frequencies. How to be part of supervuoto.">
+  <div class="wrap" style="text-align:center">
+    <img class="float" src="/art/eye-moon.png" alt="" style="max-width:min(320px,60vw);margin:0 auto 24px" />
+    <h1>want to be part of <span class="glitch" data-text="supervuoto">supervuoto</span>?</h1>
+    <p class="lede" style="margin-inline:auto">
+      The void is always listening for new frequencies. Write on Instagram and tell us more: who you are, what you
+      play, where your signal comes from.
+    </p>
+    <p style="max-width:60ch;margin-inline:auto">
+      Every bit transmission is two guests on the same band, one theme, about an hour.
+      <a href="/paper/le-linee/">Read the lines and the rite</a> before you write.
+    </p>
+    <a class="btn primary" href={INSTAGRAM_URL} rel="noopener">transmit on instagram ↗</a>
+  </div>
+</Base>

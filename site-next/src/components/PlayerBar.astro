@@ -1,0 +1,74 @@
+---
+// The persistent player. `transition:persist` keeps this element (and its
+// iframe) alive across client-side navigations, so music doesn't stop when
+// you change page. Whether the iframe survives the DOM move without reloading
+// depends on the browser — this is the step-0 spike in README.md.
+---
+<div class="player" id="player" hidden transition:persist="player" role="region" aria-label="player">
+  <div class="player-head">
+    <a class="player-title" data-player-title href="/">—</a>
+    <button class="btn" type="button" data-player-toggle aria-expanded="true">hide</button>
+    <button class="btn" type="button" data-player-close aria-label="stop and close player">✕</button>
+  </div>
+  <div class="player-frame" data-player-frame></div>
+</div>
+
+<script>
+  // Any element with data-play-src starts playback in the bar.
+  // Event delegation, so it works on every page without re-binding.
+  const bar = () => document.getElementById('player')!;
+
+  function setPad() {
+    const b = bar();
+    document.body.style.setProperty('--player-h', b.hidden ? '0px' : `${b.offsetHeight}px`);
+  }
+
+  function play(btn: HTMLElement) {
+    const b = bar();
+    const { playSrc, playTitle, playHref, playHeight } = btn.dataset;
+    const frame = b.querySelector('[data-player-frame]')!;
+    frame.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.src = playSrc!;
+    iframe.height = playHeight || '166';
+    iframe.title = `player: ${playTitle}`;
+    iframe.allow = 'autoplay; encrypted-media';
+    frame.appendChild(iframe);
+    const title = b.querySelector<HTMLAnchorElement>('[data-player-title]')!;
+    title.textContent = playTitle || '';
+    title.href = playHref || '/';
+    b.hidden = false;
+    b.classList.remove('is-collapsed');
+    b.querySelector('[data-player-toggle]')!.textContent = 'hide';
+    b.querySelector('[data-player-toggle]')!.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(setPad);
+  }
+
+  document.addEventListener('click', (ev) => {
+    const t = ev.target as Element;
+    const btn = t.closest<HTMLElement>('[data-play-src]');
+    if (btn) {
+      ev.preventDefault();
+      play(btn);
+      return;
+    }
+    if (t.closest('[data-player-toggle]')) {
+      const b = bar();
+      const collapsed = b.classList.toggle('is-collapsed');
+      const tg = b.querySelector('[data-player-toggle]')!;
+      tg.textContent = collapsed ? 'show' : 'hide';
+      tg.setAttribute('aria-expanded', String(!collapsed));
+      requestAnimationFrame(setPad);
+      return;
+    }
+    if (t.closest('[data-player-close]')) {
+      const b = bar();
+      b.querySelector('[data-player-frame]')!.innerHTML = '';
+      b.hidden = true;
+      setPad();
+    }
+  });
+
+  // body is swapped on navigation; keep the padding in sync
+  document.addEventListener('astro:after-swap', setPad);
+</script>

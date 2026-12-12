@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import Avatar from '../../components/Avatar.astro';
+import Cover from '../../components/Cover.astro';
+import YouTube from '../../components/YouTube.astro';
+import { people, videosForPerson, SITE_URL } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return people.map((p) => ({ params: { name: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const vids = videosForPerson(p);
+const KIND = { dj: 'dj', lens: 'lens', crew: null };
+const subline = [p.badge?.label, p.crew && 'spaceship crew', KIND[p.kind], p.from && `from ${p.from}`].filter(Boolean).join(' · ');
+const description = `${p.name} in the supervuoto collective${p.played.length ? `: ${p.played.map((e) => e.name).join(', ')}` : ''}.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  url: SITE_URL + p.url,
+  ...(p.role ? { jobTitle: p.role } : {}),
+  sameAs: p.socials.map((s) => s.url),
+};
+---
+<Base title={p.name} description={description} jsonLd={jsonLd}>
+  <div class="wrap stack">
+    <div>
+      <p class="crumbs"><a href="/collective/">collective</a> / {p.name}</p>
+      <div class="person-head">
+        <Avatar name={p.name} size={96} />
+        <div>
+          <h1>{p.name}{p.badge && <span style="color:var(--purple)"> {p.badge.symbol}</span>}</h1>
+          <p class="meta">{subline}</p>
+          {p.role && <p class="lede">{p.role}</p>}
+        </div>
+      </div>
+      {p.socials.length > 0 && (
+        <div class="row" style="margin-top:20px">
+          {p.socials.map((s) => <a class="btn" href={s.url} rel="noopener">{s.label} ↗</a>)}
+        </div>
+      )}
+    </div>
+
+    {p.resident ? (
+      <section>
+        <h2>transmissions</h2>
+        <p>Resident: on every transmission. <a href="/mix/">all transmissions →</a></p>
+      </section>
+    ) : p.played.length > 0 && (
+      <section aria-labelledby="played">
+        <h2 id="played">transmissions with {p.name} · {p.played.length}</h2>
+        <ul class="grid-covers">
+          {p.played.map((e) => (
+            <li><a href={e.url}><Cover episode={e} /><span>{e.name}</span><span class="meta">{e.code} · {e.byline}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {p.shot.length > 0 && (
+      <section aria-labelledby="shot">
+        <h2 id="shot">covers by {p.name} · {p.shot.length}</h2>
+        <ul class="grid-covers">
+          {p.shot.map((e) => (
+            <li><a href={e.url}><Cover episode={e} /><span>{e.name}</span><span class="meta">{e.code}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {vids.length > 0 && (
+      <section aria-labelledby="vids">
+        <h2 id="vids">video</h2>
+        <ul class="videos">
+          {vids.map((v) => <li><YouTube id={v.youtubeId} title={v.title} /><a class="title" href={`/video/${v.slug}/`}>{v.title}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    {!p.resident && p.played.length + p.shot.length === 0 && (
+      <p class="empty">{p.crew ? <>On board the supervuoto spaceship. <a href="/collective/#spaceship-crew">the crew →</a></> : 'First transmission coming soon.'}</p>
+    )}
+  </div>
+</Base>

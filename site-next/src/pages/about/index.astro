@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SCHEDULE, RADIO_URL, RADIO_NAME } from '../../lib/data.js';
+---
+<Base title="about the void" description="supervuoto is a transmission array bolted to the edge of the cosmic void, broadcasting mixtapes back toward whatever is still listening.">
+  <div class="wrap about">
+    <div>
+      <h1>about / the void</h1>
+      <p class="definition" lang="it">
+        <strong>supervuoto</strong> sost. masch. — (vuoto) ciò in cui nulla è, privo di materia. (astronomia) un vuoto
+        molto grosso, specialmente uno privo di supercluster.
+      </p>
+      <p>
+        supervuoto is a transmission array bolted to the edge of the cosmic void, broadcasting mixtapes back toward
+        whatever is still listening. stranger frequencies, gathered from the static between stars, sorted by hand,
+        beamed out on a loop.
+      </p>
+      <p>
+        there is no algorithm, no destination. only signal. the void asked for music; we were polite enough not to
+        argue. press play and drift.
+      </p>
+
+      <h2 style="margin-top:32px">on air</h2>
+      <p>twice a week the array couples to a terrestrial antenna, <a href={RADIO_URL} rel="noopener">{RADIO_NAME}</a> (Italy time):</p>
+      <ul class="schedule">
+        {SCHEDULE.map((s) => <li>{s.label} {s.start}:00–{s.end}:00</li>)}
+      </ul>
+
+      <blockquote>
+        “Cosmic void in the paradox of the future and the self meditating and contemplating. That in which nothing is,
+        devoid of matter in zero point energy.”
+      </blockquote>
+      <p><a href="/paper/le-linee/">le linee: the five lines and the rite →</a></p>
+    </div>
+    <figure style="margin:0">
+      <img class="float" src="/art/meditator.png" alt="the supervuoto meditator: a pink four-armed figure contemplating the void" loading="lazy" />
+      <figcaption>from the original supervuoto tape · artwork by <a href="/collective/ilmagofrensis/">ilmagofrensis</a></figcaption>
+    </figure>
+  </div>
+</Base>

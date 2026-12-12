@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import { videos, personByName, SITE_URL } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return videos.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: v.title,
+  uploadDate: v.date,
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+  url: `${SITE_URL}/video/${v.slug}/`,
+  description: (v.description || v.title).split('\n\n')[0],
+};
+---
+<Base title={`${v.title} · video`} description={(v.description || v.title).split('\n\n')[0]} image={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} ogType="video.other" jsonLd={jsonLd}>
+  <div class="wrap">
+    <p class="crumbs"><a href="/video/">video</a> / {v.kind}</p>
+    <div class="video-feature" style="align-items:start">
+      <YouTube id={v.youtubeId} title={v.title} />
+      <div>
+    <p class="kicker">{v.kind} · <time datetime={v.date}>{v.date.replaceAll('-', '.')}</time></p>
+    <h1>{v.title}</h1>
+    {v.description && <p class="lede">{v.description.split('\n\n')[0]}</p>}
+    <ul class="chips" aria-label="related">
+      {v.episode && <li><a class="chip" href={v.episode.url}>→ transmission {v.episode.code}</a></li>}
+      {v.people.map((n) => {
+        const p = personByName(n);
+        return p ? <li><a class="chip" href={p.url}>→ {n}</a></li> : <li><span class="chip">{n}</span></li>;
+      })}
+    </ul>
+      </div>
+    </div>
+  </div>
+</Base>

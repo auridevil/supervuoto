@@ -1,0 +1,15 @@
+---
+// Generated sigil for people without a portrait: initial on a colour picked
+// from the brand palette by a hash of the name, so it's stable per person.
+interface Props { name: string; size?: number }
+const { name, size = 56 } = Astro.props;
+const PALETTE = ['#a78bfa', '#67e8f9', '#f0abfc', '#ece9f7'];
+const h = [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const bg = PALETTE[h % PALETTE.length];
+const ring = PALETTE[(h >> 3) % PALETTE.length];
+---
+<span
+  class="avatar"
+  aria-hidden="true"
+  style={`width:${size}px;height:${size}px;font-size:${size * 0.42}px;background:${bg};box-shadow:0 0 0 2px #050208,0 0 0 3px ${ring}`}
+>{name.replace(/[^a-z0-9]/gi, '').charAt(0).toLowerCase()}</span>

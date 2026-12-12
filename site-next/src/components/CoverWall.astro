@@ -1,0 +1,20 @@
+---
+// Full-width wall of covers; fills as many columns as the device allows.
+import Cover from './Cover.astro';
+interface Props { episodes: any[] }
+const { episodes } = Astro.props;
+---
+<ul class="wall">
+  {episodes.map((e) => (
+    <li>
+      <a href={e.url}>
+        <Cover episode={e} />
+        <span class="label">
+          <span class="c">{e.code} · {e.lineInfo.name}</span>
+          <span class="n">{e.name}</span>
+          <span class="b">{e.byline}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

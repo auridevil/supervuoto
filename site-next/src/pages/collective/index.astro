@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Avatar from '../../components/Avatar.astro';
+import { people, collectiveGroups, SITE_URL } from '../../lib/data.js';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RadioSeries',
+  name: 'supervuoto',
+  url: `${SITE_URL}/`,
+  actor: people.map((p) => ({ '@type': 'Person', name: p.name, url: SITE_URL + p.url, sameAs: p.socials.map((s) => s.url) })),
+};
+
+function sub(p) {
+  const n = p.played.length + p.shot.length;
+  if (p.resident) return 'every transmission';
+  if (!n) return p.crew ? 'on board' : 'coming soon';
+  const latest = [...p.played, ...p.shot].sort((a, b) => b.date.localeCompare(a.date))[0];
+  return n === 1 ? latest.code : `${n} transmissions · latest ${latest.code}`;
+}
+---
+<Base title="the collective" description="The voices behind supervuoto: resident, host and guest transmitters, and the lens behind the covers." jsonLd={jsonLd}>
+  <div class="wrap stack">
+    <div>
+      <h1>the collective</h1>
+      <p class="lede">Voices that have passed through the super-void: resident, host and guest transmitters, and the lens behind the covers. The array is open. <a href="/join/">New signals welcome.</a></p>
+      <ul class="chips" aria-label="jump to group">
+        <li><a class="chip" href="/collective/" aria-current="page">everyone {people.length}</a></li>
+        {collectiveGroups.map((g) => <li><a class="chip" href={`#${g.slug}`}>{g.label} {g.members.length}</a></li>)}
+      </ul>
+    </div>
+
+    {collectiveGroups.map((g) => (
+      <section aria-labelledby={g.slug}>
+        <h2 id={g.slug}>{g.label}</h2>
+        <ul class:list={['people', { crew: g.kind === 'crew' }]}>
+          {g.members.map((p) => (
+            <li>
+              <a class="person-card" href={p.url}>
+                <Avatar name={p.name} />
+                <span class="name">{p.name}{p.badge && <span class="badge" title={p.badge.label}> {p.badge.symbol}<span class="visually-hidden"> ({p.badge.label})</span></span>}</span>
+                {p.role && <span class="sub">{p.role}</span>}
+                <span class="sub">{sub(p)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

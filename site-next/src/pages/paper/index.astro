@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { papers } from '../../lib/data.js';
+---
+<Base title="paper" description="The written side of supervuoto: the lines, the rite, manifestos and liner notes.">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:36px">
+      <h1>paper</h1>
+      <p class="lede">The written side of supervuoto. Few texts, meant to last.</p>
+    </div>
+    <ul class="toc">
+      {papers.map((p) => (
+        <li>
+          <a href={p.url}>
+            <span class="t" lang={p.lang}>{p.title}</span>
+            <span class="s" lang={p.lang}>{p.summary}</span>
+            <span class="m">{p.kind} · {p.lang} · {p.minutes} min</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

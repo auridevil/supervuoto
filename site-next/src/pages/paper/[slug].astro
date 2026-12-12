@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { papers } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return papers.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = p;
+const others = papers.filter((o) => o.slug !== p.slug);
+---
+<Base title={p.title} description={p.summary} lang={p.lang} ogType="article">
+  <div class="wrap">
+    <p class="crumbs" lang="en"><a href="/paper/">paper</a> / {p.kind}</p>
+    <h1 class="glitch" data-text={p.title}>{p.title}</h1>
+    <div class="paper-layout" style="margin-top:32px">
+      <aside class="rail" lang="en">
+        <p class="kicker">{p.kind} · {p.lang} · {p.minutes} min read</p>
+        <p class="lede" lang={p.lang}>{p.summary}</p>
+        {others.length > 0 && (
+          <>
+            <p class="kicker" style="margin-top:28px">more paper</p>
+            <ul class="who">{others.map((o) => <li><a href={o.url} lang={o.lang}>{o.title} →</a></li>)}</ul>
+          </>
+        )}
+      </aside>
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </div>
+</Base>

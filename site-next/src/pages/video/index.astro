@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import { videos, VIDEO_KINDS } from '../../lib/data.js';
+
+const featured = videos[0];
+const byKind = VIDEO_KINDS.map((k) => ({ ...k, items: videos.filter((v) => v.kind === k.key) }));
+---
+<Base title="video" description="supervuoto on video: full sets, reels and live footage.">
+  <div class="wrap stack">
+    <div>
+      <h1>video</h1>
+      <p class="lede">Full sets, reels and live footage. Videos load only when you press play.</p>
+      <ul class="chips" aria-label="jump to kind">
+        <li><a class="chip" href="/video/" aria-current="page">all {videos.length}</a></li>
+        {byKind.map((k) => <li><a class="chip" href={`#${k.key.replace(' ', '-')}`}>{k.label} {k.items.length}</a></li>)}
+      </ul>
+    </div>
+
+    {featured && (
+      <section class="video-feature" aria-labelledby="featured">
+        <YouTube id={featured.youtubeId} title={featured.title} />
+        <div>
+          <p class="kicker">featured · {featured.kind}</p>
+          <h2 id="featured" style="color:var(--white)">{featured.title}</h2>
+          <p class="meta">{featured.people.join(' vs ')}</p>
+          <a href={`/video/${featured.slug}/`}>video page →</a>
+        </div>
+      </section>
+    )}
+
+    {byKind.map((k) => (
+      <section aria-labelledby={k.key.replace(' ', '-')}>
+        <h2 id={k.key.replace(' ', '-')}>{k.label}</h2>
+        {k.items.length ? (
+          <ul class="videos">
+            {k.items.map((v) => (
+              <li>
+                <YouTube id={v.youtubeId} title={v.title} />
+                <a class="title" href={`/video/${v.slug}/`}>{v.title}</a>
+                <p class="meta">{v.people.join(' vs ')} · {v.date.replaceAll('-', '.')}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="empty">Nothing here yet.</p>
+        )}
+      </section>
+    ))}
+  </div>
+</Base>

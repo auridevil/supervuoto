@@ -1,0 +1,11 @@
+---
+// "Lite" YouTube: a still + play button; the real player (youtube-nocookie)
+// loads only on click (handler in Base.astro). No requests to YouTube
+// before the visitor chooses to watch, apart from the thumbnail image.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<a class="yt" href={`https://www.youtube.com/watch?v=${id}`} data-yt={id} aria-label={`play video: ${title}`}>
+  <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" loading="lazy" width="320" height="180" />
+  <span class="play"><span>▶ watch</span></span>
+</a>

@@ -1,0 +1,16 @@
+{
+  "name": "supervuoto-next",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "data": "cd .. && npm run data --silent",
+    "dev": "npm run data && astro dev",
+    "build": "npm run data && astro build && node scripts/rebase.mjs",
+    "build:showcase": "SITE_BASE=/next astro build && SITE_BASE=/next node scripts/rebase.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  }
+}

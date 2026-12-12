@@ -1,0 +1,16 @@
+---
+import { sigilSvg } from '../lib/data.js';
+interface Props { episode: any; eager?: boolean }
+const { episode: e, eager = false } = Astro.props;
+// Alt text: the cover photographer's credit is the best we have until each
+// entry gets a `cover-alt:` line describing what the photo shows.
+const alt = `${e.name} cover${e.cover?.credit ? `, photo by ${e.cover.credit}` : ''}`;
+---
+{e.cover?.src ? (
+  <img class="cover" src={e.cover.src} alt={alt} loading={eager ? 'eager' : 'lazy'} width="600" height="600" />
+) : (
+  <div class="cover-fallback" role="img" aria-label={`${e.name}, no cover`}>
+    <Fragment set:html={sigilSvg(e.category, { size: 80 })} />
+    <span>{e.name}</span>
+  </div>
+)}

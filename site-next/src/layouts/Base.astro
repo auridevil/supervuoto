@@ -1,0 +1,201 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/site.css';
+import { SITE_URL, DEFAULT_IMAGE, INSTAGRAM_URL, RADIO_URL, episodes } from '../lib/data.js';
+import PlayerBar from '../components/PlayerBar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  ogType?: string;
+  lang?: string;
+  jsonLd?: object;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'SUPERVUOTO — an archive of mixtapes intercepted from the super-void. Against perfection, against definition. On air friday 18–19 + saturday 21–22 on back in town radio.',
+  image = DEFAULT_IMAGE,
+  ogType = 'website',
+  lang = 'en',
+  jsonLd,
+  noindex: noindexProp = false,
+} = Astro.props;
+
+// The showcase build (served under a base like /next/) must never be indexed
+// or compete with the live site's URLs.
+const isShowcase = import.meta.env.BASE_URL !== '/';
+const noindex = noindexProp || isShowcase;
+
+const fullTitle = title ? `${title} — supervuoto` : 'SUPERVUOTO — transmissions from the void';
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(base.length) || '/';
+const NAV = [
+  { href: '/mix/', label: 'transmissions' },
+  { href: '/video/', label: 'video' },
+  { href: '/paper/', label: 'paper' },
+  { href: '/collective/', label: 'collective' },
+  { href: '/about/', label: 'about' },
+];
+const year = new Date().getFullYear();
+
+// Ticker phrases: same as the live site's Ticker.jsx, plus the latest transmission.
+const latest = episodes[0];
+const tickerLine =
+  [
+    latest && `now transmitting → ${latest.name} · ${latest.byline}`,
+    'receiving signal from sector NGC-7293…',
+    'vacuum decay imminent — keep listening',
+    '432.00 MHz // no signal is also a signal',
+    'the void stares back. it has good taste.',
+    'aligning antenna with the great attractor…',
+    'attention: silence is just another mix',
+    'decoding drone frequencies from the boötes void…',
+    'nobody is here. only music.',
+    'on air every friday 18–19 + saturday 21–22 on back in town radio',
+    'that in which nothing is — devoid of matter, zero point energy',
+    'against perfection. against definition. slop against slop.',
+  ]
+    .filter(Boolean)
+    .join('  ✦  ') + '  ✦  ';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="supervuoto" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">skip to content</a>
+    <div class="starfield" aria-hidden="true" transition:persist="starfield">
+      <div class="stars stars-1"></div>
+      <div class="stars stars-2"></div>
+      <div class="stars stars-3"></div>
+    </div>
+    <div class="ticker" data-ticker aria-hidden="true" transition:persist="ticker">
+      <a class="ticker-label" href={RADIO_URL} rel="noopener" tabindex="-1"><span class="ticker-dot"></span> <span data-onair-label>live from nowhere</span></a>
+      <div class="ticker-track">
+        <span class="ticker-content">{tickerLine}</span>
+        <span class="ticker-content">{tickerLine}</span>
+      </div>
+    </div>
+    <div class="app">
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/"><span class="mark">∴</span> supervuoto</a>
+        <nav aria-label="main">
+          <ul class="nav">
+            {NAV.map((n) => (
+              <li>
+                <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {isShowcase && (
+          <a class="preview-badge" href="https://supervuoto.org/">preview of the new site · live site ↗</a>
+        )}
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <p class="donate">
+            supervuoto is not a business: no ads, no profit, nothing to sell. it runs on donations
+            alone. what you give keeps the signal alive.
+          </p>
+          <a class="btn" href="https://paypal.me/supervuoto" rel="noopener">feed the void ⟶ donate</a>
+        </div>
+        <div class="links">
+          <a href={INSTAGRAM_URL} rel="noopener">instagram</a>
+          <a href="https://soundcloud.com/supervuoto" rel="noopener">soundcloud</a>
+          <a href="https://www.youtube.com/channel/UCeWf7llQ8kPV4C9NKAPsCSA" rel="noopener">youtube</a>
+          <a href="https://auridevil.github.io/supervuoto-wanderer/" rel="noopener">wanderer</a>
+          <a href="/join/">transmit with us</a>
+        </div>
+        <p class="sigil-row" aria-hidden="true">✦ ⊘ ✦</p>
+        <p style="text-align:right">
+          supervuoto artwork ∴ <a href="/collective/ilmagofrensis/">ilmagofrensis</a> · © {year} supervuoto —
+          broadcast from nowhere
+        </p>
+      </div>
+    </footer>
+    </div>
+
+    <PlayerBar />
+
+    <script>
+      import { isOnAirNow } from '../../../src/lib/onair.js';
+
+      // On-air badge: refreshed on every navigation and once a minute.
+      function paintOnAir() {
+        const el = document.querySelector('[data-ticker]');
+        if (!el) return;
+        const live = isOnAirNow();
+        el.classList.toggle('is-live', live);
+        const label = el.querySelector('[data-onair-label]');
+        if (label) label.textContent = live ? 'on air now' : 'live from nowhere';
+      }
+      document.addEventListener('astro:page-load', paintOnAir);
+      setInterval(paintOnAir, 60_000);
+
+      // YouTube facade: a still + button until clicked, then the real (nocookie) player.
+      document.addEventListener('click', (ev) => {
+        const a = (ev.target as Element).closest<HTMLAnchorElement>('a[data-yt]');
+        if (!a) return;
+        ev.preventDefault();
+        const id = a.dataset.yt;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+        iframe.title = a.getAttribute('aria-label') || 'video';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        const box = document.createElement('div');
+        box.className = 'yt';
+        box.appendChild(iframe);
+        a.replaceWith(box);
+      });
+
+      // GoatCounter: count client-side navigations too.
+      document.addEventListener('astro:after-swap', () => {
+        const gc = (window as any).goatcounter;
+        if (gc && gc.count) gc.count({ path: location.pathname });
+      });
+    </script>
+    <script data-goatcounter="https://supervuoto.goatcounter.com/count" async src="//gc.zgo.at/count.js" is:inline></script>
+  </body>
+</html>

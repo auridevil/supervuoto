@@ -1,0 +1,23 @@
+---
+import Cover from './Cover.astro';
+interface Props { episodes: any[] }
+const { episodes } = Astro.props;
+---
+<ul class="eplist">
+  {episodes.map((e) => (
+    <li>
+      <a class="ep" href={e.url}>
+        <Cover episode={e} />
+        <span>
+          <span class="ep-name">{e.name}</span>
+          <span class="ep-by">{e.byline}</span>
+        </span>
+        <span class="ep-desc">{(e.description || '').split('\n\n')[0]}</span>
+        <span class="ep-date">
+          <span class="code">{e.code} · {e.lineInfo.name}</span>
+          <time datetime={e.date}>{e.date.replaceAll('-', '.')}</time>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
