@@ -97,6 +97,13 @@ export const PARTICIPANTS = [
     mixcloud: null,
   },
   {
+    name: "funda's",
+    kind: 'dj',
+    instagram: null,
+    soundcloud: null,
+    mixcloud: null,
+  },
+  {
     name: 'bienoise',
     kind: 'dj',
     instagram: 'https://www.instagram.com/bienoise/',

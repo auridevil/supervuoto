@@ -5,6 +5,49 @@ Fields: date (required), category, artist, artist-instagram, artist-soundcloud,
 youtube / soundcloud / mixcloud (at least one), cover, cover-credit,
 cover-credit-url, tags — then free description paragraphs.
 
+## Supervuoto Episode 12 BIT - Zuccherini
+
+- date: 2026-12-04
+- category: supervuoto
+- artist: elmozzo
+- artist: funda's
+- soundcloud: https://soundcloud.com/supervuoto/zuccherini
+- cover: /covers/ep12-zuccherini.jpg
+- cover-credit: aurelianoelmozzo
+- cover-credit-url: https://www.instagram.com/aurelianoelmozzo/
+- tags: hypnotic techno, deep techno, hard groove, techno
+
+Sugar dissolving slowly in the dark. The first half drifts through hypnotic, deep techno: soft pulses, mist and long, patient loops. The second turns the heat up into hard groove, with rolling percussion and tight, relentless drums. Sweet, but it doesn't let go.
+
+### elmozzo
+
+- Dasha Rush - Sleep Ballade
+- Konduku - White Heron
+- Yuli Fershtat & Monoxcide - Falling Up
+- Forest On Stasys - Prism of Nature
+- Birds ov Paradise - Wild Growth
+- Kleiman - Mimema
+- S.O.N.S - Zzya
+- Polygonia - Set Me Free
+
+### funda's
+
+- Linear System & BCCO - Medicated Rope
+- Linear System - God's Gift
+- Linear System - LSP
+- Phil Berg - Sappho
+- Absolet - Rituals
+- Linear System - Calorias
+- Linear System & BCCO - Kosher
+- Klaps - Tes Ma We
+- Åre:gone - Above Us
+- Linear System - Fourt Thirty
+- Absolet - Callous
+- Ezekiel - Slutboys (Ezekiel Lost His Voice Mix)
+- Yan Cook - Exomoon
+- Linear System - Ethical
+- Mac Declos - Sexiness
+
 ## Background Radiation 02 - Gentle Disturbances
 
 - date: 2026-11-29
