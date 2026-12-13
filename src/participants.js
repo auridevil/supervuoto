@@ -99,8 +99,8 @@ export const PARTICIPANTS = [
   {
     name: "funda's",
     kind: 'dj',
-    instagram: null,
-    soundcloud: null,
+    instagram: 'https://www.instagram.com/realmente_funda/',
+    soundcloud: 'https://soundcloud.com/funda-902672221',
     mixcloud: null,
   },
   {

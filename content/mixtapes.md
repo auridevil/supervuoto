@@ -11,6 +11,8 @@ cover-credit-url, tags — then free description paragraphs.
 - category: supervuoto
 - artist: elmozzo
 - artist: funda's
+- artist-instagram: https://www.instagram.com/realmente_funda/
+- artist-soundcloud: https://soundcloud.com/funda-902672221
 - soundcloud: https://soundcloud.com/supervuoto/zuccherini
 - cover: /covers/ep12-zuccherini.jpg
 - cover-credit: aurelianoelmozzo
