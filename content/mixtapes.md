@@ -295,6 +295,7 @@ An hour that never quite lands. Voices in five languages carried over dust and d
 - wanderer: https://auridevil.github.io/supervuoto-wanderer/?track=https://www.dropbox.com/scl/fi/8ci94js8c9l9i68zedo4h/Supervuoto-Episodio-7-Elmozzo-VS-Celest-Parental-Advisory-192.mp3?rlkey=l88z8yikl0jgx4j6bjweqv19i&st=d920kqey&dl=0
 - soundcloud: https://soundcloud.com/supervuoto/parentaladvisory
 - mixcloud: https://www.mixcloud.com/supervuoto/supervuoto-bit-07-parental-advisory-elmozzo-vs-celest/
+- mixcloud: https://www.mixcloud.com/supervuoto/supervuoto-bit-07-parental-advisory-elmozzo-vs-celest/
 - cover: /covers/ep07-parental-advisory.jpg
 - cover-credit: aurelianoelmozzo
 - cover-credit-url: https://www.instagram.com/aurelianoelmozzo/
@@ -343,6 +344,7 @@ Sixty minutes that stay low to the ground. Worn soul loops and drums dragging ju
 - artist-from: italy
 - wanderer: https://auridevil.github.io/supervuoto-wanderer/?track=https://www.dropbox.com/scl/fi/ps03qu03qmkkzj8m44l2o/Supervuoto-Episodio-6-Elmozzo-VS-Bozzystep-Agrumi-192.mp3?rlkey=7zguwf8vjhqseh0b5yyggmvor&st=65622jgy&dl=0
 - soundcloud: https://soundcloud.com/supervuoto/agrumi
+- mixcloud: https://www.mixcloud.com/supervuoto/supervuoto-bit-06-agrumi-elmozzo-vs-bozzystep/
 - mixcloud: https://www.mixcloud.com/supervuoto/supervuoto-bit-06-agrumi-elmozzo-vs-bozzystep/
 - cover: /covers/ep06-agrumi.jpg
 - cover-credit: aurelianoelmozzo
