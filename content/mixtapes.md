@@ -248,6 +248,7 @@ Heat, sand and spice. Dusty Arab-electronic grooves drift into acid, cold electr
 - artist-from: japan
 - wanderer: https://auridevil.github.io/supervuoto-wanderer/?track=https://www.dropbox.com/scl/fi/oa88jdbfro9xvreipfy22/Supervuoto-Episodio-8-Elmozzo-VS-Manu-Symphony-for-a-Cloud-192.mp3?rlkey=ylcz95l3bisqyajl2nvro44lx&st=37z3wbnu&dl=0
 - soundcloud: https://soundcloud.com/supervuoto/symphonyforacloud
+- mixcloud: https://www.mixcloud.com/supervuoto/supervuoto-bit-08-symphony-for-a-cloud-elmozzo-vs-manu/
 - cover: /covers/ep08-symphony-for-a-cloud.jpg
 - cover-credit: aurelianoelmozzo
 - cover-credit-url: https://www.instagram.com/aurelianoelmozzo/
