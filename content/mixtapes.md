@@ -75,6 +75,7 @@ The second transmission of background radiation. A slow, meditative journey thro
 - category: supervuoto
 - artist: elmozzo
 - artist: wez
+- youtube: https://www.youtube.com/watch?v=HTNJXUNVM4A
 - soundcloud: https://soundcloud.com/supervuoto/advancedbeatproblems
 - cover: /covers/ep11-advanced-beat-problems.jpg
 - cover-credit: fede chiesa
